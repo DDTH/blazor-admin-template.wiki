@@ -1,2 +1,2 @@
-- [Home](./Home.md)
-- [Getting Started](./Getting-Started.md)
+- [Home](./Home)
+- [Getting Started](./Getting-Started)
