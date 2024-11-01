@@ -2,8 +2,10 @@
 
 ## Solution Structure
 
+```mermaid
 ---
-title: Node
+title: Solution Structure
 ---
 flowchart LR
-    id
+    Shared["Shared: Common code shared by other projects"] --> Shared.EF["domen"]
+```
