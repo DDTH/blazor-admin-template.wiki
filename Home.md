@@ -1,10 +1,8 @@
-[[_TOC_]]
-
-# Introduction
-
 Blazor Admin Template (BAT) is a .NET solution template aiming to help developers quickly create an Admin Control Panel application with Blazor.
 
-**Features:**
+[[_TOC_]]
+
+## Features
 
 - Template to rapidly generate a .NET solution, including:
   - A RESTful API project that can function independently to build an API server.
@@ -21,7 +19,7 @@ Blazor Admin Template (BAT) is a .NET solution template aiming to help developer
 - Sample [Dockerfiles](https://docs.docker.com/get-started/overview/) to build Docker images for both Linux and Windows environments.
 - Sample files included: README, LICENSE, RELEASE-NOTES and `.gitignore`.
 
-**Live Demo:**
+## Live Demo
 
 [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
 
@@ -29,7 +27,7 @@ Blazor Admin Template (BAT) is a .NET solution template aiming to help developer
 
 ![BAT Dashboard](./images/bat-screen02.png "Dashboard")
 
-# Quick Start
+## Quick Start
 
 Install (or update) the package from NuGet to make the template available:
 
