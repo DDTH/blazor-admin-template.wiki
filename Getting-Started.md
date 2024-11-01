@@ -29,35 +29,54 @@ Blazor Admin Template  bat         [C#]      Blazor/Admin Template/AdminCP/Web A
 Verify that the template is installed and available to use by running the following command:
 
 ```sh
-$ dotnet new list
+$ dotnet new list blazor
 ```
 
 You should see the `bat` template listed in the output.
 
 ```terminal
-$ dotnet new list
-These templates matched your input:
+$ dotnet new list blazor
+These templates matched your input: 'blazor'
 
-Template Name                                 Short Name                  Language    Tags
---------------------------------------------  --------------------------  ----------  ------------------------------------------------------------------------------
-.NET Aspire App Host                          aspire-apphost              [C#]        Common/.NET Aspire/Cloud
-.NET Aspire Empty App                         aspire                      [C#]        Common/.NET Aspire/Cloud/Web/Web API/API/Service
-.NET Aspire Service Defaults                  aspire-servicedefaults      [C#]        Common/.NET Aspire/Cloud/Web/Web API/API/Service
-.NET Aspire Starter App                       aspire-starter              [C#]        Common/.NET Aspire/Blazor/Web/Web API/API/Service/Cloud
-.NET Aspire Test Project (MSTest)             aspire-mstest               [C#]        Common/.NET Aspire/Cloud/Web/Web API/API/Service/Test
-.NET Aspire Test Project (NUnit)              aspire-nunit                [C#]        Common/.NET Aspire/Cloud/Web/Web API/API/Service/Test
-.NET Aspire Test Project (xUnit)              aspire-xunit                [C#]        Common/.NET Aspire/Cloud/Web/Web API/API/Service/Test
-API Controller                                apicontroller               [C#]        Web/ASP.NET
-ASP.NET Core Empty                            web                         [C#],F#     Web/Empty
-ASP.NET Core gRPC Service                     grpc                        [C#]        Web/gRPC/API/Service
-ASP.NET Core Web API                          webapi                      [C#],F#     Web/Web API/API/Service
-ASP.NET Core Web API (native AOT)             webapiaot                   [C#]        Web/Web API/API/Service
-ASP.NET Core Web App (Model-View-Controller)  mvc                         [C#],F#     Web/MVC
-ASP.NET Core Web App (Razor Pages)            webapp,razor                [C#]        Web/MVC/Razor Pages
-Blazor Admin Template                         bat                         [C#]        Blazor/Admin Template/AdminCP/Web API/WebAPI/API/Web Assembly/WebAssembly/WASM
-Blazor Web App                                blazor                      [C#]        Web/Blazor/WebAssembly
-Blazor WebAssembly Standalone App             blazorwasm                  [C#]        Web/Blazor/WebAssembly/PWA
-Class Library                                 classlib                    [C#],F#,VB  Common/Library
-Console App                                   console                     [C#],F#,VB  Common/Console
-...
+Template Name                      Short Name  Language  Tags
+---------------------------------  ----------  --------  ------------------------------------------------------------------------------
+Blazor Admin Template              bat         [C#]      Blazor/Admin Template/AdminCP/Web API/WebAPI/API/Web Assembly/WebAssembly/WASM
+Blazor Web App                     blazor      [C#]      Web/Blazor/WebAssembly
+Blazor WebAssembly Standalone App  blazorwasm  [C#]      Web/Blazor/WebAssembly/PWA
+```
+
+## Create a new .NET solution using the template
+
+Once the template is installed, you can create a new solution based on the template with the following command
+
+```sh
+$ dotnet new bat -n MyApp
+```
+
+The command above creates a new solution named `MyApp` in the _current directory_. You can replace `MyApp` with your desired solution name.
+
+```terminal
+$ dotnet new bat -n MyApp
+The template "Blazor Admin Template" was created successfully.
+
+$ ls -la
+total 95
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 ./
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:23 ../
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   361 Nov  2 01:27 .dockerignore
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096 38456 Nov  2 01:27 .editorconfig
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   485 Nov  2 01:27 .gitattributes
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 .github/
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  6914 Nov  2 01:27 .gitignore
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 dbschema/
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1926 Nov  2 01:27 Dockerfile
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1520 Nov  2 01:27 Dockerfile.win
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1076 Nov  2 01:27 LICENSE.md
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 MyApp.Api/
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 MyApp.Blazor/
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 MyApp.Shared/
+drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:27 MyApp.Shared.EF/
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  4053 Nov  2 01:27 MyApp.sln
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1670 Nov  2 01:27 README.md
+-rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   281 Nov  2 01:27 RELEASE-NOTES.md
 ```
