@@ -23,9 +23,9 @@ Blazor Admin Template (BAT) is a .NET solution template aiming to help developer
 
 [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
 
-![BAT Landing page](./images/bat-screen01.png "Landing page")
+![BAT Landing page](./images/bat-demo-landing.png "Landing page")
 
-![BAT Dashboard](./images/bat-screen02.png "Dashboard")
+![BAT Dashboard](./images/bat-demo-dashboard.png "Dashboard")
 
 ## Quick Start
 

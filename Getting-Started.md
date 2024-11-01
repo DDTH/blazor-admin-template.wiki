@@ -68,23 +68,27 @@ $ dotnet new bat -n MyApp -o /workspaces/MyApp
 The template "Blazor Admin Template" was created successfully.
 
 $ ls -la /workspaces/MyApp/
-total 95
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 ./
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 ../
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   361 Nov  2 01:34 .dockerignore
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096 38456 Nov  2 01:34 .editorconfig
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   485 Nov  2 01:34 .gitattributes
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 .github/
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  6914 Nov  2 01:34 .gitignore
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 dbschema/
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1926 Nov  2 01:34 Dockerfile
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1520 Nov  2 01:34 Dockerfile.win
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1076 Nov  2 01:34 LICENSE.md
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 MyApp.Api/
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 MyApp.Blazor/
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 MyApp.Shared/
-drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 Nov  2 01:34 MyApp.Shared.EF/
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  4053 Nov  2 01:34 MyApp.sln
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096  1670 Nov  2 01:34 README.md
--rw-r--r-- 1 SOUTHPACIFIC+thanhn 4096   281 Nov  2 01:34 RELEASE-NOTES.md
+total 68
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 .
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 ..
+-rwxrwxrwx 1 btnguyen2k btnguyen2k   361 Nov  2 01:34 .dockerignore
+-rwxrwxrwx 1 btnguyen2k btnguyen2k 38456 Nov  2 01:34 .editorconfig
+-rwxrwxrwx 1 btnguyen2k btnguyen2k   485 Nov  2 01:34 .gitattributes
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 .github
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  6914 Nov  2 01:34 .gitignore
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  1926 Nov  2 01:34 Dockerfile
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  1520 Nov  2 01:34 Dockerfile.win
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  1076 Nov  2 01:34 LICENSE.md
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 MyApp.Api
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 MyApp.Blazor
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 MyApp.Shared
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 MyApp.Shared.EF
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  4053 Nov  2 01:34 MyApp.sln
+-rwxrwxrwx 1 btnguyen2k btnguyen2k  1670 Nov  2 01:34 README.md
+-rwxrwxrwx 1 btnguyen2k btnguyen2k   281 Nov  2 01:34 RELEASE-NOTES.md
+drwxrwxrwx 1 btnguyen2k btnguyen2k  4096 Nov  2 01:34 dbschema
 ```
+
+The new solution contains the following projects:
+
+![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
