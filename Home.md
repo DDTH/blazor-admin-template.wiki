@@ -25,8 +25,22 @@ Blazor Admin Template (BAT) is a .NET solution template aiming to help developer
 
 [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
 
-![BAT Landing page](/images/bat-screen01.png "Landing page")
+![BAT Landing page](./images/bat-screen01.png "Landing page")
 
-![BAT Dashboard](/images/bat-screen02.png "Dashboard")
+![BAT Dashboard](./images/bat-screen02.png "Dashboard")
 
 # Quick Start
+
+Install (or update) the package from NuGet to make the template available:
+
+```sh
+$ dotnet new install Ddth.Templates.Blazor
+```
+
+After the package is installed, create a new solution using the template:
+
+```sh
+$ dotnet new bat -n MyApp
+```
+
+The above command will create a new solution named MyApp in the current directory.
