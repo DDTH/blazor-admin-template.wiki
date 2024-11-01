@@ -3,3 +3,8 @@
   - [Prerequisites](#prerequisites)
   - [Install the template](#install-the-template)
   - [Create a new .NET solution using the template](#create-a-new-net-solution-using-the-template)
+- [Customizing the solution](./Customizing-Solution)
+  - [Solution structure](#solution-structure)
+  - [Configuration](#configuration)
+  - [Customizing the UI](#customizing-the-ui)
+  - [Adding new features](#adding-new-features)
