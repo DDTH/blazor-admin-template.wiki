@@ -25,7 +25,21 @@
 
 ## Live Demo
 
-[https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
+See BAT in action at [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
+
+Or try it on your local machine with Docker
+
+```sh
+$ docker run -p 8080:8080 --name bat-demo btnguyen2k/bat
+```
+
+or with Docker on Windows:
+
+```powershell
+PS> docker run -p 8080:8080 --name bat-demo btnguyen2k/bat-windows:win
+```
+
+Then open your browser and navigate to [http://localhost:8080/](http://localhost:8080/)
 
 ![BAT Landing page](./images/bat-demo-landing.png "Landing page")
 

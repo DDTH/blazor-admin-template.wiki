@@ -3,7 +3,7 @@
 - [Solution Structure](#solution-structure)
 - [API-only Solution](#api-only-solution)
 - [Change Blazor Render Mode](#change-blazor-render-mode)
-- [appsettings.json](#appsettingsjson)
+- [appsettings.json](#appsettings-json)
 
 ## Solution Structure
 
