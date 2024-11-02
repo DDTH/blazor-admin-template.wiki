@@ -1,4 +1,8 @@
-[[_TOC_]]
+**Table of Contents**
+
+- [Prerequisites](#prerequisites)
+- [Install the template](#install-the-template)
+- [Create a new .NET solution using the template](#create-a-new-net-solution-using-the-template)
 
 ## Prerequisites
 

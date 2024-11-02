@@ -7,3 +7,4 @@
   - [Solution structure](./Customizing-Solution#solution-structure)
   - [API-only solution](./Customizing-Solution#api-only-solution)
   - [Change Blazor render mode](./Customizing-Solution#change-blazor-render-mode)
+  - [appsettings.json](./Customizing-Solution#appsettings-json)

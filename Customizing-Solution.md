@@ -1,4 +1,9 @@
-[[_TOC_]]
+**Table of Contents**
+
+- [Solution Structure](#solution-structure)
+- [API-only Solution](#api-only-solution)
+- [Change Blazor Render Mode](#change-blazor-render-mode)
+- [appsettings.json](#appsettingsjson)
 
 ## Solution Structure
 

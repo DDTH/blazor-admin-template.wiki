@@ -1,6 +1,10 @@
 **Blazor Admin Template (BAT)** is a .NET solution template designed to help developers quickly create an Admin Control Panel application with Blazor.
 
-[[_TOC_]]
+**Table of Contents**
+
+- [Features](#features)
+- [Live Demo](#live-demo)
+- [Quick Start](#quick-start)
 
 ## Features
 
