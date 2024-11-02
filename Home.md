@@ -27,13 +27,13 @@
 
 See BAT in action at [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
 
-Or try it on your local machine with Docker
+Or try it on your local machine with Docker (linux/amd64 and linux/arm64):
 
 ```sh
 $ docker run -p 8080:8080 --name bat-demo btnguyen2k/bat
 ```
 
-or with Docker on Windows:
+or with Docker on Windows (windows/amd64):
 
 ```powershell
 PS> docker run -p 8080:8080 --name bat-demo btnguyen2k/bat-windows:win
