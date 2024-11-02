@@ -7,7 +7,7 @@
 
 ## Install the template
 
-The template is made available as a NuGet package. To install it, run the following command:
+The template is available as a NuGet package. To install it, run:
 
 ```sh
 $ dotnet new install Ddth.Templates.Blazor
@@ -26,13 +26,13 @@ Template Name          Short Name  Language  Tags
 Blazor Admin Template  bat         [C#]      Blazor/Admin Template/AdminCP/Web API/WebAPI/API/Web Assembly/WebAssembly/WASM
 ```
 
-Verify that the template is installed and available to use by running the following command:
+Verify that the template is available by running:
 
 ```sh
 $ dotnet new list blazor
 ```
 
-You should see the `bat` template listed in the output.
+You should see the `bat` template listed in the output:
 
 ```terminal
 $ dotnet new list blazor
@@ -47,21 +47,21 @@ Blazor WebAssembly Standalone App  blazorwasm  [C#]      Web/Blazor/WebAssembly/
 
 ## Create a new .NET solution using the template
 
-Once the template is installed, you can create a new solution based on the template with the following command
+Once the template is installed, you can create a new solution based on the template with the following command:
 
 ```sh
 $ dotnet new bat -n MyApp
 ```
 
-The command above creates a new solution named `MyApp` in the _current directory_. You can replace `MyApp` with your desired solution name.
+This creates a new solution named `MyApp` in the _current directory_. Replace `MyApp` with your desired solution name.
 
-If can use the `-o` option to specify a different output directory for the new solution:
+To specify a different output directory, use the `-o` option:
 
 ```sh
 $ dotnet new bat -n MyApp -o /workspaces/MyApp
 ```
 
-Once the command completes, you should see the following files and directories created:
+After the command completes, you should see the following files and directories created:
 
 ```terminal
 $ dotnet new bat -n MyApp -o /workspaces/MyApp
