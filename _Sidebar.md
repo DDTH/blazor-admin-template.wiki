@@ -9,3 +9,4 @@
   - [Change Blazor render mode](./Customizing Solution#change-blazor-render-mode)
   - [appsettings.json](./Customizing Solution#appsettings-json)
 - [Using BAT](./Using BAT.md)
+- [How-to guides](./How-to Guides)
