@@ -27,3 +27,22 @@ flowchart LR
     Blazor.App --> Blazor
     Blazor.Client --> Blazor
 ```
+
+## API-only Solution
+
+If you only need a RESTFul API server, you can remove the Blazor projects from the solution. Run the following commands at the _root of the solution_ to quickly remove the Blazor projects:
+
+```terminal
+$ cd /workspace/MyApp
+
+$ dotnet sln remove MyApp.Blazor/MyApp.Blazor/MyApp.Blazor.csproj
+Project `MyApp.Blazor\MyApp.Blazor\MyApp.Blazor.csproj` removed from the solution.
+
+$ dotnet sln remove MyApp.Blazor/MyApp.Blazor.Client/MyApp.Blazor.Client.csproj
+Project `MyApp.Blazor\MyApp.Blazor.Client\MyApp.Blazor.Client.csproj` removed from the solution.
+
+$ dotnet sln remove MyApp.Blazor/MyApp.Blazor.App/MyApp.Blazor.App.csproj
+Project `MyApp.Blazor\MyApp.Blazor.App\MyApp.Blazor.App.csproj` removed from the solution.
+```
+
+> The above commands remove the Blazor projects from the solution. However, the projects' files and directories are still in the solution directory. You can manually delete them if you want.

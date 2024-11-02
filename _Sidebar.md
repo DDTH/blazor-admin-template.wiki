@@ -5,3 +5,4 @@
   - [Create a new .NET solution using the template](./Getting-Started#create-a-new-net-solution-using-the-template)
 - [Customizing the solution](./Customizing-Solution)
   - [Solution structure](./Customizing-Solution#solution-structure)
+  - [API-only solution](./Customizing-Solution#api-only-solution)
