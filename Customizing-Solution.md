@@ -2,6 +2,8 @@
 
 ## Solution Structure
 
+![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
+
 ```mermaid
 flowchart LR
     Shared("`**Shared**
@@ -18,7 +20,7 @@ flowchart LR
         Blazor components shared by Blazor Server and Blazor Wasm projects`")
     Blazor("`**Blazor**
         {directory **MyApp.Blazor/MyApp.Blazor/**}
-        Blazor Server project`")
+        Blazor Server project. Set as solution's startup project`")
     Blazor.Client("`**Blazor.Client**
         {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
         Blazor WebAssembly (WASM) project`")
@@ -36,7 +38,7 @@ flowchart LR
 
 ## API-only Solution
 
-If you only need a RESTFul API server, you can remove the Blazor projects from the solution. Run the following commands at the _root of the solution_ to quickly remove the Blazor projects:
+If only a RESTful API server is needed, the Blazor projects can be removed. Run these commands in the solution root to remove them:
 
 ```terminal
 $ cd /workspace/MyApp
@@ -51,11 +53,11 @@ $ dotnet sln remove MyApp.Blazor/MyApp.Blazor.App/MyApp.Blazor.App.csproj
 Project `MyApp.Blazor\MyApp.Blazor.App\MyApp.Blazor.App.csproj` removed from the solution.
 ```
 
-> The above commands remove the Blazor projects from the solution. However, the projects' files and directories are still in the solution directory. You can manually delete them if you want.
+> Note: These commands only remove the projects from the solution. To delete their files, remove the directories manually.
 
 ## Change Blazor Render Mode
 
-The Blazor projects are configured with [interactive auto-rendering mode](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes). You can change the render mode by modifying the following code in the `<head>` section of the file `MyApp.Blazor/MyApp.Blazor/Components/App.razor`:
+The Blazor projects are configured with [interactive auto-rendering mode](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes). To change the render mode, modify the following code in the `<head>` section of `MyApp.Blazor/MyApp.Blazor/Components/App.razor`:
 
 ```html
     <!--
@@ -69,7 +71,7 @@ The Blazor projects are configured with [interactive auto-rendering mode](https:
 </head>
 ```
 
-also the code in the `<body>` part:
+And in the `<body>` section:
 
 ```html
 <body>
@@ -84,4 +86,18 @@ also the code in the `<body>` part:
     <script src="_framework/blazor.web.js"></script>
 ```
 
-To learn more about Blazor render modes, see https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes.
+For more information, see [ASP.NET Core Blazor render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes).
+
+## appsettings.json
+
+There are 3 `appsettings.json` files in the solution:
+
+- `MyApp.API/appsettings.json`
+- `MyApp.Blazor/MyApp.Blazor/appsettings.json`
+- `MyApp.Blazor/MyApp.Blazor.Client/wwwroot/appsettings.json`
+
+If only the API server is needed, you can ignore the `appsettings.json` files in the Blazor projects. In fact, all Blazor project directories, files, and resources can be removed from the solution. Likewise, if building the Blazor application, you can ignore the `appsettings.json` file in the API project.
+
+For Blazor applications:
+- The `appsettings.json` file in `wwwroot` of the Blazor Client project serves as a lightweight config for WASM mode.
+- The file in the Blazor (server) project is the main configuration file.
