@@ -30,15 +30,15 @@ flowchart LR
         {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
         Blazor WebAssembly (WASM) project`")
 
-    Shared --> Shared.EF
-    Shared --> API
-    Shared.EF --> API
-    Shared --> Blazor.Client
-    Blazor.App --> Blazor.Client
-    Shared --> Blazor.App
-    API --> Blazor
-    Blazor.App --> Blazor
-    Blazor.Client --> Blazor
+    Shared --refby--> Shared.EF
+    Shared --refby--> API
+    Shared.EF --refby--> API
+    Shared --refby--> Blazor.Client
+    Blazor.App --refby--> Blazor.Client
+    Shared --refby--> Blazor.App
+    API --refby--> Blazor
+    Blazor.App --refby--> Blazor
+    Blazor.Client --refby--> Blazor
 ```
 
 ## API-only Solution

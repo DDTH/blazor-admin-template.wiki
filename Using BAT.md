@@ -26,6 +26,35 @@ public class ControllersBootstrapper
 }
 ```
 
+## Bootstrapper's priority
+
+Bootstrappers can be prioritized by setting the `Priority` property of the `[Bootstrapper]` attribute. Bootstrappers with _lower priority values_ are executed first. If the `Priority` property is not set, the default value is `1000`. If two bootstrappers have the same priority, the order of execution is not guaranteed.
+
+## Bootstrapper's location
+
+Bootstrappers are placed in 4 projects, depending on their use cases: `Api`, `Blazor.Client`, `Blazor.App` and `Blazor` (Blazor Server). First, let revisit the dependency diagram of the projects:
+
+```mermaid
+flowchart LR
+    API("`**API**
+        {directory **MyApp.API/**}
+        RESTful API server`")
+    Blazor.App("`**Blazor.App**
+        {directory **MyApp.Blazor/MyApp.Blazor.App/**}
+        Blazor components shared by Blazor Server and Blazor Wasm projects`")
+    Blazor("`**Blazor**
+        {directory **MyApp.Blazor/MyApp.Blazor/**}
+        Blazor Server project. Set as solution's startup project`")
+    Blazor.Client("`**Blazor.Client**
+        {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
+        Blazor WebAssembly (WASM) project`")
+
+    API --refby--> Blazor
+    Blazor.App --refby--> Blazor.Client
+    Blazor.App --refby--> Blazor
+    Blazor.Client --refby--> Blazor
+```
+
 ## Bootstrapper's methods
 
 Methods in bootstrapers are divided into two categories: Configuration of the application builder/Setting up services, and Configuration of the application.
@@ -52,7 +81,3 @@ Other rules and conventions:
 
 - All methods that configures the application builder/sets up services from all bootstrappers are executed first, followed by all methods that configures the application.
 - Bootstrappers can have both method that configures the application builder/sets up services and method that configures the application.
-
-## Bootstrapper's priority
-
-Bootstrappers can be prioritized by setting the `Priority` property of the `[Bootstrapper]` attribute. Bootstrappers with _lower priority values_ are executed first. If the `Priority` property is not set, the default value is `1000`. If two bootstrappers have the same priority, the order of execution is not guaranteed.
