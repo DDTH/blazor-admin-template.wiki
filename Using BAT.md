@@ -26,13 +26,11 @@ public class ControllersBootstrapper
 }
 ```
 
-## Bootstrapper's priority
+**Bootstrapper's priority:** Bootstrappers can be prioritized by setting the `Priority` property of the `[Bootstrapper]` attribute. Bootstrappers with _lower priority values_ are executed first. If the `Priority` property is not set, the default value is `1000`. If two bootstrappers have the same priority, the order of execution is not guaranteed.
 
-Bootstrappers can be prioritized by setting the `Priority` property of the `[Bootstrapper]` attribute. Bootstrappers with _lower priority values_ are executed first. If the `Priority` property is not set, the default value is `1000`. If two bootstrappers have the same priority, the order of execution is not guaranteed.
+**Bootstrapper's methods:** Application will look for specific methods in bootstrappers to execute. These methods are divided into two categories: Configuration of the application builder/Setting up services, and Configuration of the application. For more information, see [Bootstrapper's methods](#bootstrappers-methods) section.
 
-## Bootstrapper's location
-
-Bootstrappers are placed in 4 projects, depending on their use cases: `Api`, `Blazor.Client`, `Blazor.App` and `Blazor` (Blazor Server). First, let revisit the dependency diagram of the projects:
+**Bootstrapper's location:** Bootstrappers are placed in 4 projects, depending on their use cases: `Api`, `Blazor.Client`, `Blazor.App` and `Blazor` (Blazor Server). First, let revisit the dependency diagram of the projects:
 
 ```mermaid
 flowchart LR
@@ -54,6 +52,12 @@ flowchart LR
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
 ```
+
+- Bootstrappers in the `API` and `Blazor` projects are always executed at _server-side_.
+- Bootstrappers in the `Blazor.Client` projects are executed at _client-side_ (WASM mode).
+- Bootstrappers in the `Blazor.App` project are executed at both _server-side_ and _client-side_.
+
+Place bootstrappers in the `API` project to set up services for the API server. Place bootstrappers in the `Blazor` project to configure services and set up the Blazor application for server-side rendering mode. Place bootstrappers in the `Blazor.Client` project to set up the application specifically for client-side rendering mode. Bootstrappers in the `Blazor.App` project are shared between the Blazor server and Blazor WebAssembly projects.
 
 ## Bootstrapper's methods
 
