@@ -7,6 +7,6 @@
   - [Solution structure](./Customizing%20Solution#solution-structure)
   - [API-only solution](./Customizing%20Solution#api-only-solution)
   - [Change Blazor render mode](./Customizing%20Solution#change-blazor-render-mode)
-  - [appsettings.json](./Customizing%20Solution#appsettings-json)
-- [Using BAT](./Using%20BAT.md)
+  - [appsettings.json](./Customizing%20Solution#appsettingsjson)
+- [Using BAT](./Using%20BAT)
 - [How-to guides](./How-to%20Guides)
