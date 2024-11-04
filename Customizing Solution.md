@@ -17,8 +17,8 @@ flowchart LR
     Shared.EF("`**Shared.EF**
         {directory **MyApp.Shared.EF/**}
         Data access implemented using Entity Framework`")
-    API("`**API**
-        {directory **MyApp.API/**}
+    Api("`**Api**
+        {directory **MyApp.Api/**}
         RESTful API server`")
     Blazor.App("`**Blazor.App**
         {directory **MyApp.Blazor/MyApp.Blazor.App/**}
@@ -31,12 +31,12 @@ flowchart LR
         Blazor WebAssembly (WASM) project`")
 
     Shared --refby--> Shared.EF
-    Shared --refby--> API
-    Shared.EF --refby--> API
+    Shared --refby--> Api
+    Shared.EF --refby--> APi
     Shared --refby--> Blazor.Client
     Blazor.App --refby--> Blazor.Client
     Shared --refby--> Blazor.App
-    API --refby--> Blazor
+    Api --refby--> Blazor
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
 ```
@@ -97,7 +97,7 @@ For more information, see [ASP.NET Core Blazor render modes](https://learn.micro
 
 There are 3 `appsettings.json` files in the solution:
 
-- `MyApp.API/appsettings.json`
+- `MyApp.Api/appsettings.json`
 - `MyApp.Blazor/MyApp.Blazor/appsettings.json`
 - `MyApp.Blazor/MyApp.Blazor.Client/wwwroot/appsettings.json`
 

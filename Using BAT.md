@@ -30,12 +30,12 @@ public class ControllersBootstrapper
 
 **Bootstrapper's methods:** Application will look for specific methods in bootstrappers to execute. These methods are divided into two categories: Configuration of the application builder/Setting up services, and Configuration of the application. For more information, see [Bootstrapper's methods](#bootstrappers-methods) section.
 
-**Bootstrapper's location:** Bootstrappers are placed in 4 projects, depending on their use cases: `Api`, `Blazor.Client`, `Blazor.App` and `Blazor` (Blazor Server). First, let revisit the dependency diagram of the projects:
+**Bootstrapper's location:** Bootstrappers are placed in 4 projects, depending on their use cases: `Api`, `Blazor.Client`, `Blazor.App` and `Blazor` (Blazor Server). Let revisit the dependency diagram of the projects:
 
 ```mermaid
 flowchart LR
-    API("`**API**
-        {directory **MyApp.API/**}
+    Api("`**Api**
+        {directory **MyApp.Api/**}
         RESTful API server`")
     Blazor.App("`**Blazor.App**
         {directory **MyApp.Blazor/MyApp.Blazor.App/**}
@@ -47,17 +47,17 @@ flowchart LR
         {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
         Blazor WebAssembly (WASM) project`")
 
-    API --refby--> Blazor
+    Api --refby--> Blazor
     Blazor.App --refby--> Blazor.Client
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
 ```
 
-- Bootstrappers in the `API` and `Blazor` projects are always executed at _server-side_.
+- Bootstrappers in the `Api` and `Blazor` projects are always executed at _server-side_.
 - Bootstrappers in the `Blazor.Client` projects are executed at _client-side_ (WASM mode).
 - Bootstrappers in the `Blazor.App` project are executed at both _server-side_ and _client-side_.
 
-Place bootstrappers in the `API` project to set up services for the API server. Place bootstrappers in the `Blazor` project to configure services and set up the Blazor application for server-side rendering mode. Place bootstrappers in the `Blazor.Client` project to set up the application specifically for client-side rendering mode. Bootstrappers in the `Blazor.App` project are shared between the Blazor server and Blazor WebAssembly projects.
+Place bootstrappers in the `Api` project to set up services for the API server. Place bootstrappers in the `Blazor` project to configure services and set up the Blazor application for server-side rendering mode. Place bootstrappers in the `Blazor.Client` project to set up the application specifically for client-side rendering mode. Bootstrappers in the `Blazor.App` project are shared between the Blazor server and Blazor WebAssembly projects.
 
 ## Bootstrapper's methods
 
@@ -65,23 +65,36 @@ Methods in bootstrapers are divided into two categories: Configuration of the ap
 
 Rules and conventions for method that configures the application builder (or sets up services):
 
-- Method can be static or instance method; and must be public.
-- Method name and signature: `void ConfiguresBuilder(WebApplicationBuilder)` or `void ConfigureServices(IServiceCollection)`. Bootstrappers should have at most one of these methods.
-- Async version of the method is also supported (method name must end with _Async_): `async Task ConfiguresBuilderAsync(WebApplicationBuilder)` or `async Task ConfigureServicesAsync(IServiceCollection)`.
+- Method can be static or instance method; and must be _public_.
+- Method name and signature:
+  - `void ConfiguresBuilder(WebApplicationBuilder)`: accepts a `WebApplicationBuilder` instance as parameter. Used in bootstraps placed in the `Blazor` and `Api` projects.
+  - `void ConfigureWasmBuilder(WebAssemblyHostBuilder)`: accepts a `WebAssemblyHostBuilder` instance as parameter. Used in bootstraps placed in the `Blazor.Client`.
+  - `void ConfigureServices(IServiceCollection)`: accepts an `IServiceCollection` instance as parameter. Can be used in any projects. Often used in bootstraps placed in the `Blazor.App` project as one code base can be used for both server-side and client-side rendering modes.
+  - Bootstrappers should have at most one of these methods.
+- Async version of the method is also supported (method name must end with _Async_): `async Task ConfiguresBuilderAsync(WebApplicationBuilder)`,  or `async Task ConfigureWasmBuilderAsync(WebAssemblyHostBuilder)` and `async Task ConfigureServicesAsync(IServiceCollection)`.
 - Variants of method names that are also supported:
   - `ConfigureServices`, `ConfiguresServices`, `ConfigureService`, `ConfiguresService`, and their async versions.
   - `ConfigureBuilder`, `ConfiguresBuilder`, and their async versions.
+  - `ConfigureWasmBuilder`, `ConfiguresWasmBuilder`, and their async versions.
 
 Rules and conventions for method that configures the application:
 
-- Method can be static or instance method; and must be public.
-- Method name and signature: `void DecoratesApp(WebApplication)` or `void InitializesServices(IServiceProvider)`. Bootstrappers should have at most one of these methods.
-- Async version of the method is also supported (method name must end with _Async_): `async Task DecoratesAppAsync(WebApplication)` or `async Task InitializesServicesAsync(IServiceProvider)`.
+- Method can be static or instance method; and must be _public_.
+- Method name and signature:
+  - `void DecoratesApplication(WebApplication)`: accepts a `WebApplication` instance as parameter. Used in bootstraps placed in the `Blazor` and `Api` projects.
+  - `void DecoratesWasmApplication(WebAssemblyHost)`: accepts a `WebAssemblyHost` instance as parameter. Used in bootstraps placed in the `Blazor.Client`.
+  - `void InitializesServices(IServiceProvider)`: accepts an `IServiceProvider` instance as parameter. Can be used in any projects. Often used in bootstraps placed in the `Blazor.App` project as one code base can be used for both server-side and client-side rendering modes.
+  - Bootstrappers should have at most one of these methods.
+- Async version of the method is also supported (method name must end with _Async_): `async Task DecoratesApplicationAsync(WebApplication)`, `async Task DecoratesWasmApplicationAsync(WebAssemblyHost)` and `async Task InitializesServicesAsync(IServiceProvider)`.
 - Variants of method names that are also supported:
   - `InitializeServices`, `InitializesServices`, `InitializeService`, `InitializesService`, and their async versions.
   - `DecorateApp`, `DecoratesApp`, `DecorateApplication`, `DecoratesApplication`, and their async versions.
+  - `DecorateWasmApp`, `DecoratesWasmApp`, `DecorateWasmApplication`, `DecoratesWasmApplication`, and their async versions.
 
 Other rules and conventions:
 
 - All methods that configures the application builder/sets up services from all bootstrappers are executed first, followed by all methods that configures the application.
 - Bootstrappers can have both method that configures the application builder/sets up services and method that configures the application.
+
+## Examples of bootstrappers
+
