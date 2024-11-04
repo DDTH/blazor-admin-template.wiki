@@ -9,4 +9,6 @@
   - [Change Blazor render mode](./Customizing%20Solution#change-blazor-render-mode)
   - [appsettings.json](./Customizing%20Solution#appsettingsjson)
 - [Using BAT](./Using%20BAT)
+  - [Program.cs and Application bootstrapping](./Using%20BAT#programcs-and-application-bootstrapping)
+  - [Bootstrapper's methods](./Using%20BAT#bootstrappers-methods)
 - [How-to guides](./How-to%20Guides)
