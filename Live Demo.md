@@ -2,6 +2,7 @@
 
 - [Live demo site](#live-demo-site)
 - [Try BAT locally with Docker](#try-bat-locally-with-docker)
+- [Privacy Policy](#privacy-policy)
 
 ## Live demo site
 
