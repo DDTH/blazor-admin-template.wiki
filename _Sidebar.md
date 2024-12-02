@@ -1,4 +1,5 @@
 - [Home](./Home)
+- [Live demo](./Live%20Demo)
 - [Getting Started](./Getting%20Started)
   - [Prerequisites](./Getting%20Started#prerequisites)
   - [Install the template](./Getting%20Started#install-the-template)

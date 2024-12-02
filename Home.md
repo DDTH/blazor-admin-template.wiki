@@ -3,7 +3,7 @@
 **Table of Contents**
 
 - [Features](#features)
-- [Live Demo](#live-demo)
+- [Live Demo](./Live%20Demo)
 - [Quick Start](#quick-start)
 
 ## Features
@@ -22,28 +22,6 @@
   - `codeql.yaml`: Perform automated CodeQL security analysis.
 - Sample [Dockerfiles](https://docs.docker.com/get-started/overview/) for building Docker images for Linux and Windows environments.
 - Other sample files: README, LICENSE, RELEASE-NOTES and `.gitignore`.
-
-## Live Demo
-
-See BAT in action at [https://demo-bat.gpvcloud.com/](https://demo-bat.gpvcloud.com/)
-
-Or try it on your local machine with Docker (linux/amd64 and linux/arm64):
-
-```sh
-$ docker run -p 8080:8080 --name bat-demo btnguyen2k/bat
-```
-
-or with Docker on Windows (windows/amd64):
-
-```powershell
-PS> docker run -p 8080:8080 --name bat-demo btnguyen2k/bat-windows:win
-```
-
-Then open your browser and navigate to [http://localhost:8080/](http://localhost:8080/)
-
-![BAT Landing page](./images/bat-demo-landing.png "Landing page")
-
-![BAT Dashboard](./images/bat-demo-dashboard.png "Dashboard")
 
 ## Quick Start
 
