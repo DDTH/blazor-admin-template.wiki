@@ -1,6 +1,6 @@
 [GitHub repository](https://github.com/DDTH/blazor-admin-template)
 |
-[Live demo](./Live%20Demo)
+[Live demo](./Live-Demo)
 |
 [Customizing the solution](./Customizing%20Solution)
 |

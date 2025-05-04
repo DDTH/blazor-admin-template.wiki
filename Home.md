@@ -3,8 +3,8 @@
 **Table of Contents**
 
 - [Features](#features)
-- [Live Demo](./Live%20Demo)
-- [Quick Start](#quick-start)
+- [Live demo](./Live-Demo)
+- [Quick start](#quick-start)
 
 ## Features
 
@@ -17,8 +17,9 @@
 - Authentication using external providers:
   - [ ] Apple
   - [ ] Facebook
-  - [ ] GitHub
+  - [X] GitHub
   - [ ] Google
+  - [X] LinkedIn
   - [X] Microsoft
   - [ ] Twitter/X
 - Sample database access implementation using [Entity Framework](https://learn.microsoft.com/en-us/ef/core/).
