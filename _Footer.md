@@ -2,8 +2,6 @@
 |
 [Live demo](./Live-Demo)
 |
-[Customizing the solution](./Customizing%20Solution)
-|
-[Using BAT](./Using%20BAT)
+[Getting Started](./Getting-Started)
 |
 [How-to guides](./How-to%20Guides)
