@@ -92,17 +92,17 @@ flowchart LR
 
 **The template follows these conventions:**
 
-- Code in the `Shared` project is shared across all projects in the solution. This project has type `classlib`.
-- Project `Shared.EF` is also a `classlib` project that contains data access code using Entity Framework. Code in this project is shared across all projects that access data (usually backend/API projects).
-- Code in the `Shared.Api` project is shared across all API projects in the solution. This project has type `webapi`.
-- Project `Api` is a `webapi` project that contains the RESTful API server code and the API implementation.
-- `Blazor.Client` project contains the bootstrap code for Blazor WebAssembly (WASM).
-- `Blazor` project contains the bootstrap code for Blazor Server.
-- `Blazor.App` is a `razorclasslib` project where Blazor components that implement business logic are placed. Blazor components in this project are referenced by both Blazor Server and Blazor WebAssembly (WASM) projects.
+- The `Shared` project is a `classlib` used for code shared across all projects in the solution.
+- The `Shared.EF` project is also a `classlib`, containing data access code using [Entity Framework](https://learn.microsoft.com/en-us/ef/core/). It’s intended to be used by all projects that interact with the database (typically backend/API projects).
+- The `Shared.Api` project is a `webapi` project for code shared across all API projects in the solution.
+- The `Api` project is a `webapi` that hosts the RESTful API server and contains the API implementation.
+- The `Blazor.Client` project contains the bootstrap code for the Blazor WebAssembly (WASM) frontend.
+- The `Blazor` project contains the bootstrap code for the Blazor Server frontend.
+- The `Blazor.App` project is a `razorclasslib` where Blazor components implementing business logic reside. These components are shared by both the Blazor Server and Blazor WASM projects.
 
-The `Blazor` project is set as the startup projects in the solution. You can run it to start the application. The `Api` project is not set as a startup project, but it can be run independently if needed.
+The `Blazor` project is configured as the _startup project_ in the solution. Running it will launch the application. The `Api` project is not set as a startup project by default but can be run independently if needed.
 
-> Feel free to modify the solution structure to fit your needs or conventions. The template is designed to be flexible and can be customized as required.
+> Feel free to adjust the solution structure to match your needs or conventions. The template is designed to be flexible and can be customized as required.
 
 ## Adding your code
 
