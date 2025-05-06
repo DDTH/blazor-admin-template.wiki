@@ -65,6 +65,11 @@ flowchart LR
 	Blazor.Demo.App{{"`**Blazor.Demo.App**
         _dir **MyApp.Blazor/MyApp.Blazor.Demo.App/**_
         Demo project: Blazor components.`"}}
+	
+	style Demo.Shared stroke-dasharray: 5 5
+	style Demo.Api stroke-dasharray: 5 5
+	style Blazor.Demo.App stroke-dasharray: 5 5
+
 	Shared --refby--> Demo.Shared
 	Shared.EF --refby--> Demo.Shared
 	Demo.Shared --refby--> Demo.Api
