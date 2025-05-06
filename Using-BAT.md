@@ -106,7 +106,19 @@ The `Blazor` project is configured as the _startup project_ in the solution. Run
 
 ## Adding your code
 
-After creating a solution from the template, you can begin adding your code to build the application.
+After generating a solution from the template, you can start adding your code to build the application.
+
+For small applications (e.g., PoCs or MVPs), you can add code directly to the base projects: `Shared`, `Shared.xxx`, `Api`, and `Blazor.App`.
+
+For larger or more complex applications, it's recommended to organize your code into separate projects per module or feature. This approach helps maintain a clean and scalable codebase. Additional projects can follow the same conventions as the base projects. For example:
+
+- `Demo.Shared` (directory `${BASENAME}.Demo.Shared`) — a `classlib` containing shared code used across demo-related projects.
+- `Demo.Api` (directory `${BASENAME}.Demo.Api`) — a `webapi` project hosting demo-specific REST APIs.
+- `Blazor.Demo.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`) — a `razorclasslib` demo Blazor components that encapsulate business logic.
+
+If you follow this modular structure, remember to reference the new projects from the base projects:
+
+- 
 
 ## Program.cs and Application bootstrapping
 
