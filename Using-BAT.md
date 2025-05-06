@@ -15,7 +15,8 @@ The solution created from the template has the following structure:
 ```mermaid
 flowchart LR
 	Libs("`**Libs**
-		_dir **MyApp.Libs/**_<br/>Common libraries, which might be migrated to their own NuGet package later.`")
+		_dir **MyApp.Libs/**_
+		Common libraries, which might be migrated to their own NuGet package later.`")
     Shared("`**Shared**
     	_dir **MyApp.Shared/**_
         Common code shared by other projects.`")
@@ -56,7 +57,7 @@ flowchart LR
     Blazor.Client --refby--> Blazor
 
 	Demo.Shared{{"`**Demo.Shared**
-        _dir **MyApp.Demo.Shared/**_
+		_dir **MyApp.Demo.Shared/**_
         Demo project: common code shared by other demo projects.`"}}
 	Demo.Api{{"`**Demo.Api**
         _dir **MyApp.Demo.Api/**_
@@ -74,6 +75,7 @@ flowchart LR
 	Demo.Shared --refby--> Demo.Api
 	Shared.Api --refby--> Demo.Api
 	Demo.Shared --refby --> Blazor.Demo.App
+	Blazor.App --refby--> Blazor.Demo.App
 
 	Demo.Api --refby--> Api
 	Demo.Api --refby--> Blazor
