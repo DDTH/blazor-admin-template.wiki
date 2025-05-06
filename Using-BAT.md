@@ -15,28 +15,28 @@ The solution created from the template has the following structure:
 ```mermaid
 flowchart LR
 	Libs("`**Libs**
-		{directory **MyApp.Libs/**}
+		_dir **MyApp.Libs/**_
 		Common libraries, which might be migrated to their own NuGet package later.`")
     Shared("`**Shared**
-        {directory **MyApp.Shared/**}
+    	_dir **MyApp.Shared/**_
         Common code shared by other projects.`")
     Shared.EF("`**Shared.EF**
-        {directory **MyApp.Shared.EF/**}
+        _dir **MyApp.Shared.EF/**_
         Data access implemented using Entity Framework.`")
 	Shared.Api("`**Shared.Api**
-		{directory **MyApp.Shared.Api/**}
+		_dir **MyApp.Shared.Api/**_
 		Common code for APIs.`")		
     Api("`**Api**
-        {directory **MyApp.Api/**}
+        _dir **MyApp.Api/**_
         RESTful API server.`")
     Blazor.App("`**Blazor.App**
-        {directory **MyApp.Blazor/MyApp.Blazor.App/**}
+        _dir **MyApp.Blazor/MyApp.Blazor.App/**_
         Blazor components shared by Blazor Server and Blazor Wasm projects.`")
     Blazor("`**Blazor**
-        {directory **MyApp.Blazor/MyApp.Blazor/**}
+        _dir **MyApp.Blazor/MyApp.Blazor/**_
         Blazor Server project. Set as solution's startup project.`")
     Blazor.Client("`**Blazor.Client**
-        {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
+        _dir **MyApp.Blazor/MyApp.Blazor.Client/**_
         Blazor WebAssembly (WASM) project.`")
 
 	Libs --refby--> Shared
@@ -56,19 +56,20 @@ flowchart LR
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
 
-	Demo.Shared("`**Demo.Shared**
-        {directory **MyApp.Demo.Shared/**}
-        Demo project: common code shared by other demo projects.`")
-	Demo.Api("`**Demo.Api**
-        {directory **MyApp.Demo.Api/**}
-        Demo RESTful APIs.`")
-	Blazor.Demo.App("`**Blazor.Demo.App**
-        {directory **MyApp.Blazor/MyApp.Blazor.Demo.App/**}
-        Demo project: Blazor components.`")
+	Demo.Shared{{"`**Demo.Shared**
+        _dir **MyApp.Demo.Shared/**_
+        Demo project: common code shared by other demo projects.`"}}
+	Demo.Api{{"`**Demo.Api**
+        _dir **MyApp.Demo.Api/**_
+        Demo RESTful APIs.`"}}
+	Blazor.Demo.App{{"`**Blazor.Demo.App**
+        _dir **MyApp.Blazor/MyApp.Blazor.Demo.App/**_
+        Demo project: Blazor components.`"}}
 	Shared --refby--> Demo.Shared
 	Shared.EF --refby--> Demo.Shared
 	Demo.Shared --refby--> Demo.Api
 	Shared.Api --refby--> Demo.Api
+	Demo.Shared --refby --> Blazor.Demo.App
 
 	Demo.Api --refby--> Api
 	Demo.Api --refby--> Blazor
