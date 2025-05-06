@@ -15,8 +15,7 @@ The solution created from the template has the following structure:
 ```mermaid
 flowchart LR
 	Libs("`**Libs**
-		_dir **MyApp.Libs/**_
-		Common libraries, which might be migrated to their own NuGet package later.`")
+		_dir **MyApp.Libs/**_<br/>Common libraries, which might be migrated to their own NuGet package later.`")
     Shared("`**Shared**
     	_dir **MyApp.Shared/**_
         Common code shared by other projects.`")
