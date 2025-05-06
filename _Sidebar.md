@@ -5,6 +5,7 @@
   - [Install the template](./Getting-Started#install-the-template)
   - [Create a new .NET solution using the template](./Getting-Started#create-a-new-net-solution-using-the-template)
 - [Using BAT](./Using-BAT)
+  - [Solution Structure](./Using-BAT#solution-structure)
   - [Program.cs and Application bootstrapping](./Using%20BAT#programcs-and-application-bootstrapping)
   - [Bootstrapper's methods](./Using%20BAT#bootstrappers-methods)
 - [Customizing the solution](./Customizing%20Solution)
