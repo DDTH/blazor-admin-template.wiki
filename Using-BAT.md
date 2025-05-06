@@ -45,7 +45,7 @@ flowchart LR
 
 	Shared --refby--> Shared.Api
     Shared.EF --refby--> Shared.Api
-	
+
 	Shared.Api --refby--> Api
 
     Shared --refby--> Blazor.App
@@ -55,6 +55,16 @@ flowchart LR
     Api --refby--> Blazor
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
+
+	Demo.Shared("`**Demo.Shared**
+        {directory **MyApp.Demo.Shared/**}
+        Demo project: common code shared by other demo projects.`")
+	Demo.Api("`**Demo.Api**
+        {directory **MyApp.Demo.Api/**}
+        Demo RESTful APIs.`")
+	Blazor.Demo.App("`**Blazor.Demo.App**
+        {directory **MyApp.Blazor/MyApp.Blazor.Demo.App/**}
+        Demo project: Blazor components.`")
 ```
 
 ## Program.cs and Application bootstrapping
