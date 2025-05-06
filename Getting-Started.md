@@ -3,6 +3,7 @@
 - [Prerequisites](#prerequisites)
 - [Install the template](#install-the-template)
 - [Create a new .NET solution using the template](#create-a-new-net-solution-using-the-template)
+- [Next steps](#next-steps)
 
 ## Prerequisites
 
@@ -116,3 +117,7 @@ drwxr-xr-x 1 SOUTHPACIFIC+thanhn 4096     0 May  6 10:09 MyApp.Shared.EF/
 The new solution contains the following projects:
 
 ![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
+
+## Next steps
+
+- [Start building Blazor Application using the template](./Using-BAT).
