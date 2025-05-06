@@ -24,7 +24,22 @@ $ dotnet new install Ddth.Templates.Blazor
 The following template packages will be installed:
    Ddth.Templates.Blazor
 
-Success: Ddth.Templates.Blazor::1.1.0 installed the following templates:
+Success: Ddth.Templates.Blazor::2.0.0 installed the following templates:
+Template Name          Short Name  Language  Tags
+---------------------  ----------  --------  ------------------------------------------------------------------------------
+Blazor Admin Template  bat         [C#]      Blazor/Admin Template/AdminCP/Web API/WebAPI/API/Web Assembly/WebAssembly/WASM
+```
+
+The command above can also be used to update the template package to the latest version. If you already have a previous version installed, you should see a message indicating that the package is being updated:
+
+```terminal
+$ dotnet new install Ddth.Templates.Blazor
+The following template packages will be installed:
+   Ddth.Templates.Blazor
+
+Ddth.Templates.Blazor (version 1.2.0) is already installed, it will be replaced with latest version.
+Ddth.Templates.Blazor::1.2.0 was successfully uninstalled.
+Success: Ddth.Templates.Blazor::2.0.0 installed the following templates:
 Template Name          Short Name  Language  Tags
 ---------------------  ----------  --------  ------------------------------------------------------------------------------
 Blazor Admin Template  bat         [C#]      Blazor/Admin Template/AdminCP/Web API/WebAPI/API/Web Assembly/WebAssembly/WASM
