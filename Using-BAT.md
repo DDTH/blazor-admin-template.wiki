@@ -1,9 +1,49 @@
 **Table of Contents**
 
+- [Solution Structure](#solution-structure)
 - [Program.cs and Application bootstrapping](#programcs-and-application-bootstrapping)
 - [Bootstrapper's methods](#bootstrappers-methods)
   - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
   - [Application Configuration Methods](#application-configuration-methods)
+
+## Solution Structure
+
+The solution created from the template has the following structure:
+
+![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
+
+```mermaid
+flowchart LR
+    Shared("`**Shared**
+        {directory **MyApp.Shared/**}
+        Common code shared by other projects`")
+    Shared.EF("`**Shared.EF**
+        {directory **MyApp.Shared.EF/**}
+        Data access implemented using Entity Framework`")
+    Api("`**Api**
+        {directory **MyApp.Api/**}
+        RESTful API server`")
+    Blazor.App("`**Blazor.App**
+        {directory **MyApp.Blazor/MyApp.Blazor.App/**}
+        Blazor components shared by Blazor Server and Blazor Wasm projects`")
+    Blazor("`**Blazor**
+        {directory **MyApp.Blazor/MyApp.Blazor/**}
+        Blazor Server project. Set as solution's startup project`")
+    Blazor.Client("`**Blazor.Client**
+        {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
+        Blazor WebAssembly (WASM) project`")
+
+    Shared --refby--> Shared.EF
+    Shared --refby--> Api
+    Shared.EF --refby--> APi
+    Shared --refby--> Blazor.Client
+    Blazor.App --refby--> Blazor.Client
+    Shared --refby--> Blazor.App
+    Api --refby--> Blazor
+    Blazor.App --refby--> Blazor
+    Blazor.Client --refby--> Blazor
+```
+
 
 ## Program.cs and Application bootstrapping
 
