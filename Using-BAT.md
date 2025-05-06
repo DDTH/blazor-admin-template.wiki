@@ -65,6 +65,15 @@ flowchart LR
 	Blazor.Demo.App("`**Blazor.Demo.App**
         {directory **MyApp.Blazor/MyApp.Blazor.Demo.App/**}
         Demo project: Blazor components.`")
+	Shared --refby--> Demo.Shared
+	Shared.EF --refby--> Demo.Shared
+	Demo.Shared --refby--> Demo.Api
+	Shared.Api --refby--> Demo.Api
+
+	Demo.Api --refby--> Api
+	Demo.Api --refby--> Blazor
+	Demo.App --refby--> Blazor
+	Demo.App --refby--> Blazor.Client
 ```
 
 ## Program.cs and Application bootstrapping
