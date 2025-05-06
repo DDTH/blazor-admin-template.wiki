@@ -6,6 +6,8 @@
   - [Create a new .NET solution using the template](./Getting-Started#create-a-new-net-solution-using-the-template)
 - [Using BAT](./Using-BAT)
   - [Solution Structure](./Using-BAT#solution-structure)
+  - [Customize the solution](./Using-BAT#customize-the-solution)
+
   - [Program.cs and Application bootstrapping](./Using%20BAT#programcs-and-application-bootstrapping)
   - [Bootstrapper's methods](./Using%20BAT#bootstrappers-methods)
 - [Customizing the solution](./Customizing%20Solution)

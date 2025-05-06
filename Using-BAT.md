@@ -1,6 +1,8 @@
 **Table of Contents**
 
 - [Solution Structure](#solution-structure)
+- [Customize the solution](#customize-the-solution)
+
 - [Program.cs and Application bootstrapping](#programcs-and-application-bootstrapping)
 - [Bootstrapper's methods](#bootstrappers-methods)
   - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
@@ -15,28 +17,20 @@ The solution created from the template has the following structure:
 ```mermaid
 flowchart LR
 	Libs("`**Libs**
-		_dir **MyApp.Libs/**_
 		Common libraries, which might be migrated to their own NuGet package later.`")
     Shared("`**Shared**
-    	_dir **MyApp.Shared/**_
         Common code shared by other projects.`")
     Shared.EF("`**Shared.EF**
-        _dir **MyApp.Shared.EF/**_
         Data access implemented using Entity Framework.`")
 	Shared.Api("`**Shared.Api**
-		_dir **MyApp.Shared.Api/**_
 		Common code for APIs.`")		
     Api("`**Api**
-        _dir **MyApp.Api/**_
         RESTful API server.`")
     Blazor.App("`**Blazor.App**
-        _dir **MyApp.Blazor/MyApp.Blazor.App/**_
         Blazor components shared by Blazor Server and Blazor Wasm projects.`")
     Blazor("`**Blazor**
-        _dir **MyApp.Blazor/MyApp.Blazor/**_
         Blazor Server project. Set as solution's startup project.`")
     Blazor.Client("`**Blazor.Client**
-        _dir **MyApp.Blazor/MyApp.Blazor.Client/**_
         Blazor WebAssembly (WASM) project.`")
 
 	Libs --refby--> Shared
@@ -57,13 +51,10 @@ flowchart LR
     Blazor.Client --refby--> Blazor
 
 	Demo.Shared{{"`**Demo.Shared**
-		_dir **MyApp.Demo.Shared/**_
         Demo project: common code shared by other demo projects.`"}}
 	Demo.Api{{"`**Demo.Api**
-        _dir **MyApp.Demo.Api/**_
         Demo RESTful APIs.`"}}
 	Blazor.Demo.App{{"`**Blazor.Demo.App**
-        _dir **MyApp.Blazor/MyApp.Blazor.Demo.App/**_
         Demo project: Blazor components.`"}}
 	
 	style Demo.Shared stroke-dasharray: 5 5
@@ -82,6 +73,25 @@ flowchart LR
 	Blazor.Demo.App --refby--> Blazor
 	Blazor.Demo.App --refby--> Blazor.Client
 ```
+
+> Assuming the variable ${BASENAME} is set to `MyApp`, which is the name of the solution created from the template.
+
+- Project `Libs` (directory `${BASENAME}.Libs`): Common libraries used internally by the template, that might be migrated to their own NuGet package later.
+- Project `Shared` (directory `${BASENAME}.Shared`): Common code shared by other projects in the solution.
+- Project `Shared.EF` (directory `${BASENAME}.Shared.EF`): Data access implemented using Entity Framework.
+- Project `Shared.Api` (directory `${BASENAME}.Shared.Api`): Common code for APIs.
+- Project `Api` (directory `${BASENAME}.Api`): RESTful API server.
+- Project `Blazor.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.App`): Blazor components shared by Blazor Server and Blazor WebAssembly (WASM) projects.
+- Project `Blazor` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor`): Blazor Server project. This project is set as the solution's startup project.
+- Project `Blazor.Client` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Client`): Blazor WebAssembly (WASM) project.
+- Demo projects:
+  - Project `Demo.Shared` (directory `${BASENAME}.Demo.Shared`): Demo project: common code shared by other demo projects.
+  - Project `Demo.Api` (directory `${BASENAME}.Demo.Api`): Demo RESTful APIs.
+  - Project `Blazor.Demo.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`): Demo project: Blazor components.
+
+## Customize the solution
+
+
 
 ## Program.cs and Application bootstrapping
 
