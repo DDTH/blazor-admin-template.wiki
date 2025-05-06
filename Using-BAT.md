@@ -14,12 +14,18 @@ The solution created from the template has the following structure:
 
 ```mermaid
 flowchart LR
+	Libs("`**Libs**
+		{directory **MyApp.Libs/**}
+		Common libraries, which might be migrated to their own NuGet package later`")
     Shared("`**Shared**
         {directory **MyApp.Shared/**}
         Common code shared by other projects`")
     Shared.EF("`**Shared.EF**
         {directory **MyApp.Shared.EF/**}
         Data access implemented using Entity Framework`")
+	Shared.Api("`**Shared.Api**
+		{directory **MyApp.Shared.Api/**}
+		Common code for APIs`")		
     Api("`**Api**
         {directory **MyApp.Api/**}
         RESTful API server`")
@@ -34,11 +40,16 @@ flowchart LR
         Blazor WebAssembly (WASM) project`")
 
     Shared --refby--> Shared.EF
-    Shared --refby--> Api
-    Shared.EF --refby--> APi
-    Shared --refby--> Blazor.Client
-    Blazor.App --refby--> Blazor.Client
+
+	Shared --refby--> Shared.Api
+    Shared.EF --refby--> Shared.Api
+
+	Shared.Api --refby--> Api
+
     Shared --refby--> Blazor.App
+
+    Blazor.App --refby--> Blazor.Client
+
     Api --refby--> Blazor
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
