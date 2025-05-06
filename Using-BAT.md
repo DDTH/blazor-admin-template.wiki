@@ -1,7 +1,7 @@
 **Table of Contents**
 
 - [Solution Structure](#solution-structure)
-- [Customize the solution](#customize-the-solution)
+- [Adding your code](#adding-your-code)
 
 - [Program.cs and Application bootstrapping](#programcs-and-application-bootstrapping)
 - [Bootstrapper's methods](#bootstrappers-methods)
@@ -10,7 +10,7 @@
 
 ## Solution Structure
 
-The solution created from the template has the following structure:
+The solution generated from the template has the following structure:
 
 ![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
 
@@ -50,12 +50,12 @@ flowchart LR
     Blazor.App --refby--> Blazor
     Blazor.Client --refby--> Blazor
 
-	Demo.Shared{{"`**Demo.Shared**
-        Common code shared by other demo projects.`"}}
-	Demo.Api{{"`**Demo.Api**
-        Demo RESTful APIs.`"}}
-	Blazor.Demo.App{{"`**Blazor.Demo.App**
-        Demo Blazor components.`"}}
+	Demo.Shared(["`**Demo.Shared**
+        Common code shared by other demo projects.`"])
+	Demo.Api(["`**Demo.Api**
+        Demo RESTful APIs.`"])
+	Blazor.Demo.App(["`**Blazor.Demo.App**
+        Demo Blazor components.`"])
 	
 	style Demo.Shared stroke-dasharray: 5 5
 	style Demo.Api stroke-dasharray: 5 5
@@ -76,22 +76,37 @@ flowchart LR
 
 > Assuming the variable `${BASENAME}` is set to `MyApp`, which is the name of the solution created from the template.
 
-- Project `Libs` (directory `${BASENAME}.Libs`): Internal libraries, that might be migrated to their own NuGet package in the future.
-- Project `Shared` (directory `${BASENAME}.Shared`): Common code shared by other projects in the solution.
-- Project `Shared.EF` (directory `${BASENAME}.Shared.EF`): Data access implemented using Entity Framework.
-- Project `Shared.Api` (directory `${BASENAME}.Shared.Api`): Common code for APIs.
-- Project `Api` (directory `${BASENAME}.Api`): RESTful API server.
-- Project `Blazor.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.App`): Shared Blazor components used by both Blazor Server and Blazor WebAssembly (WASM) projects.
-- Project `Blazor.Client` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Client`): Blazor WebAssembly (WASM) project.
-- Project `Blazor` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor`): Blazor Server project. This project is set as the solution's startup project.
+- Base projects:
+  - Project `Libs` (directory `${BASENAME}.Libs`): Internal libraries, that might be migrated to their own NuGet package in the future.
+  - Project `Shared` (directory `${BASENAME}.Shared`): Common code shared by other projects in the solution.
+  - Project `Shared.EF` (directory `${BASENAME}.Shared.EF`): Data access implemented using Entity Framework.
+  - Project `Shared.Api` (directory `${BASENAME}.Shared.Api`): Common code for APIs.
+  - Project `Api` (directory `${BASENAME}.Api`): RESTful API server.
+  - Project `Blazor.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.App`): Shared Blazor components used by both Blazor Server and Blazor WebAssembly (WASM) projects.
+  - Project `Blazor.Client` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Client`): Blazor WebAssembly (WASM) project.
+  - Project `Blazor` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor`): Blazor Server project. This project is set as the solution's startup project.
 - Demo projects:
   - Project `Demo.Shared` (directory `${BASENAME}.Demo.Shared`): Common code shared by other demo projects.
   - Project `Demo.Api` (directory `${BASENAME}.Demo.Api`): Demo RESTful APIs.
   - Project `Blazor.Demo.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`): Demo Blazor components.
 
-## Customize the solution
+**The template follows these conventions:**
 
-// TODO
+- Code in the `Shared` project is shared across all projects in the solution. This project has type `classlib`.
+- Project `Shared.EF` is also a `classlib` project that contains data access code using Entity Framework. Code in this project is shared across all projects that access data (usually backend/API projects).
+- Code in the `Shared.Api` project is shared across all API projects in the solution. This project has type `webapi`.
+- Project `Api` is a `webapi` project that contains the RESTful API server code and the API implementation.
+- `Blazor.Client` project contains the bootstrap code for Blazor WebAssembly (WASM).
+- `Blazor` project contains the bootstrap code for Blazor Server.
+- `Blazor.App` is a `razorclasslib` project where Blazor components that implement business logic are placed. Blazor components in this project are referenced by both Blazor Server and Blazor WebAssembly (WASM) projects.
+
+The `Blazor` project is set as the startup projects in the solution. You can run it to start the application. The `Api` project is not set as a startup project, but it can be run independently if needed.
+
+> Feel free to modify the solution structure to fit your needs or conventions. The template is designed to be flexible and can be customized as required.
+
+## Adding your code
+
+After creating a solution from the template, you can begin adding your code to build the application.
 
 ## Program.cs and Application bootstrapping
 
