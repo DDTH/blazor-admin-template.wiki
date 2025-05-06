@@ -39,6 +39,8 @@ flowchart LR
         {directory **MyApp.Blazor/MyApp.Blazor.Client/**}
         Blazor WebAssembly (WASM) project`")
 
+	Libs --refby--> Shared
+	
     Shared --refby--> Shared.EF
 
 	Shared --refby--> Shared.Api
