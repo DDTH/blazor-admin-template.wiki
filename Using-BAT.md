@@ -72,8 +72,8 @@ flowchart LR
 
 	Demo.Api --refby--> Api
 	Demo.Api --refby--> Blazor
-	Demo.App --refby--> Blazor
-	Demo.App --refby--> Blazor.Client
+	Blazor.Demo.App --refby--> Blazor
+	Blazor.Demo.App --refby--> Blazor.Client
 ```
 
 ## Program.cs and Application bootstrapping
