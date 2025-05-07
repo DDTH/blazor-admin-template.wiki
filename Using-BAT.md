@@ -2,6 +2,7 @@
 
 - [Solution Structure](#solution-structure)
 - [Adding your code](#adding-your-code)
+- [Configurations and Customizing the solution](#configurations-and-customizing-the-solution)
 - [Program.cs and Application bootstrapping](#programcs-and-application-bootstrapping)
 - [Bootstrapper's methods](#bootstrappers-methods)
   - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
@@ -9,7 +10,7 @@
 
 ## Solution Structure
 
-The solution generated from the template has the following structure:
+The solution generated from the Blazor Admin Template has the following structure:
 
 ![BAT Solution Structure](./images/bat-solution-structure.png "BAT Solution Structure")
 
@@ -89,7 +90,7 @@ flowchart LR
   - Project `Demo.Api` (directory `${BASENAME}.Demo.Api`): Demo RESTful APIs.
   - Project `Blazor.Demo.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`): Demo Blazor components.
 
-**The template follows these conventions:**
+**The Blazor Admin Template follows these conventions:**
 
 - The `Shared` project is a `classlib` used for code shared across all projects in the solution.
 - The `Shared.EF` project is also a `classlib`, containing data access code using [Entity Framework](https://learn.microsoft.com/en-us/ef/core/). It’s intended to be used by all projects that interact with the database (typically backend/API projects).
@@ -105,7 +106,9 @@ The `Blazor` project is configured as the _startup project_ in the solution. Run
 
 ## Adding your code
 
-After generating a solution from the template, you can start adding your code to build the application.
+> Assuming the variable `${BASENAME}` is set to `MyApp`, which is the name of the solution created from the template.
+
+After generating a solution from the Blazor Admin Template, you can start adding your code to build the application.
 
 For small applications (e.g., PoCs or MVPs), you can add code directly to the base projects: `Shared`, `Shared.xxx`, `Api`, and `Blazor.App`.
 
@@ -115,7 +118,7 @@ For larger or more complex applications, it's recommended to organize your code 
 - `Demo.Api` (located in the directory `${BASENAME}.Demo.Api`) - a `webapi` project hosting demo-specific REST APIs.
 - `Blazor.Demo.App` (located in the directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`) - a `razorclasslib` demo Blazor components that encapsulate business logic.
 
-If you follow this modular structure, remember to reference the new projects from the base projects:
+If you follow this modular structure, remember to _reference the new projects from the base projects_:
 
 **`Api` references `<module>.Api`**:
 
@@ -198,6 +201,52 @@ Include the module assembly name in the `Blazor.Client` project's `Routes.razor`
         <Found Context="routeData">
 		...
 ```
+
+## Configurations and Customizing the solution
+
+> Assuming the variable `${BASENAME}` is set to `MyApp`, which is the name of the solution created from the template.
+
+Before implementing business logic, you may want to configure and customize the generated solution to better suit your needs. There are some key configurations and customizations to consider:
+
+### API-only Application
+
+If you only need a RESTful API server, you can remove the Blazor-related projects from the solution. You can do so using the following commands:
+
+```terminal
+$ cd /workspace/${BASENAME}
+
+$ dotnet sln remove ${BASENAME}.Blazor/${BASENAME}.Blazor/${BASENAME}.Blazor.csproj
+Project `MyApp.Blazor\MyApp.Blazor\MyApp.Blazor.csproj` removed from the solution.
+
+$ dotnet sln remove ${BASENAME}.Blazor/${BASENAME}.Blazor.Client/${BASENAME}.Blazor.Client.csproj
+Project `MyApp.Blazor\MyApp.Blazor.Client\MyApp.Blazor.Client.csproj` removed from the solution.
+
+$ dotnet sln remove ${BASENAME}.Blazor/${BASENAME}.Blazor.App/${BASENAME}.Blazor.App.csproj
+Project `MyApp.Blazor\MyApp.Blazor.App\MyApp.Blazor.App.csproj` removed from the solution.
+
+$ dotnet sln remove ${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App/${BASENAME}.Blazor.Demo.App.csproj
+Project `MyApp.Blazor\MyApp.Blazor.Demo.App\MyApp.Blazor.Demo.App.csproj` removed from the solution.
+```
+
+> Note: These commands only remove the projects from the solution file. If you want to delete their files entirely, you’ll need to manually delete the corresponding directories.
+
+You may also want to set the `Api` project as the startup project. In Visual Studio, right-click the `Api` project in _Solution Explorer_ and select _Set as Startup Project_.
+
+### appsettings.json
+
+There are 3 `appsettings.json` files in the solution:
+
+- `${BASENAME}.Api/appsettings.json`
+- `${BASENAME}.Blazor/${BASENAME}.Blazor/appsettings.json`
+- `${BASENAME}.Blazor/${BASENAME}.Blazor.Client/wwwroot/appsettings.json`
+
+If only the API server is needed, you can ignore the `appsettings.json` files in the Blazor projects. In fact, all Blazor project directories, files, and resources can be removed from the solution. Likewise, if building the Blazor application, you can ignore the `appsettings.json` file in the API project.
+
+For Blazor applications:
+- The `appsettings.json` file in `wwwroot` of the Blazor Client project serves as a lightweight config for WASM mode.
+- The file in the Blazor (server) project is the main configuration file.
+
+
 
 ## Program.cs and Application bootstrapping
 

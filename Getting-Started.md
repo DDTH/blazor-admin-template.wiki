@@ -12,7 +12,7 @@
 
 ## Install the template
 
-The template is available as a NuGet package. To install it, run:
+The Blazor Admin Template is available as a NuGet package. To install it, run:
 
 ```sh
 $ dotnet new install Ddth.Templates.Blazor
@@ -67,7 +67,7 @@ Blazor WebAssembly Standalone App  blazorwasm  [C#]      Web/Blazor/WebAssembly/
 
 ## Create a new .NET solution using the template
 
-Once the template is installed, you can create a new solution based on the template with the following command:
+Once the Blazor Admin Template is installed, you can create a new solution based on the template with the following command:
 
 ```sh
 $ dotnet new bat -n MyApp
@@ -120,4 +120,4 @@ The new solution contains the following projects:
 
 ## Next steps
 
-- [Start building Blazor Application using the template](./Using-BAT).
+- [Start building Blazor Applications using the Blazor Admin Template](./Using-BAT).
