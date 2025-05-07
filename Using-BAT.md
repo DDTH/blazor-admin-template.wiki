@@ -2,7 +2,6 @@
 
 - [Solution Structure](#solution-structure)
 - [Adding your code](#adding-your-code)
-
 - [Program.cs and Application bootstrapping](#programcs-and-application-bootstrapping)
 - [Bootstrapper's methods](#bootstrappers-methods)
   - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
