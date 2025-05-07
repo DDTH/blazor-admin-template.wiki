@@ -4,4 +4,4 @@
 |
 [Getting Started](./Getting-Started)
 |
-[How-to guides](./How-to%20Guides)
+[How-to guides](./How-to-Guides)
