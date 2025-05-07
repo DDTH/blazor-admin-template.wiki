@@ -246,6 +246,41 @@ For Blazor applications:
 - The `appsettings.json` file in `wwwroot` of the Blazor Client project serves as a lightweight config for WASM mode.
 - The file in the Blazor (server) project is the main configuration file.
 
+### Blazor Render Mode
+
+The Blazor projects are configured to use [interactive auto-rendering mode](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes) by default. To change the render mode, update the code in the `<head>` and `<body>` sections of the `${BASENAME}.Blazor/${BASENAME}.Blazor/Components/App.razor` file.
+
+In the `<head>` section:
+
+```html
+    <!--
+        Docs: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes
+        - Recommend to turn off prerender (prerender: false)
+        - new InteractiveServerRenderMode(...) to use interactive SSR.
+        - new InteractiveWebAssemblyRenderMode(...) to use interactive CSR.
+        - new InteractiveAutoRenderMode(...) to use "auto" mode.
+    -->
+    <HeadOutlet @rendermode="new InteractiveAutoRenderMode(prerender: false)" />
+</head>
+```
+
+And in the `<body>` section:
+
+```html
+<body>
+    <!--
+        Docs: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes
+        - Recommend to turn off prerender (prerender: false)
+        - new InteractiveServerRenderMode(...) to use interactive SSR.
+        - new InteractiveWebAssemblyRenderMode(...) to use interactive CSR.
+        - new InteractiveAutoRenderMode(...) to use "auto" mode.
+    -->
+    <Routes @rendermode="new InteractiveAutoRenderMode(prerender: false)" />
+    <script src="_framework/blazor.web.js"></script>
+```
+
+For more details, see the official documentation: [ASP.NET Core Blazor render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes).
+
 ## Program.cs and Application bootstrapping
 
 In the Blazor Admin Template, `Program.cs` typically doesn’t require modification. Instead, application setup is handled through bootstrappers—classes marked with the `[Bootstrapper]` attribute. Bootstrappers can be placed anywhere in the assembly and are auto-discovered by the application. For organization purposes, it is suggested place them in the `Bootstrap` namespace.
