@@ -234,17 +234,19 @@ You may also want to set the `Api` project as the startup project. In Visual Stu
 
 ### appsettings.json
 
-There are 3 `appsettings.json` files in the solution:
+There are 3 key `appsettings.json` files in the solution:
 
 - `${BASENAME}.Api/appsettings.json`
 - `${BASENAME}.Blazor/${BASENAME}.Blazor/appsettings.json`
 - `${BASENAME}.Blazor/${BASENAME}.Blazor.Client/wwwroot/appsettings.json`
 
-If you only need a RESTful API server, the `appsettings.json` files in the Blazor projects can be ignored. In fact, all Blazor project directories, files, and resources can be removed from the solution. Likewise, if building the Blazor application, you can ignore the `appsettings.json` file in the API project.
+If you're building an API-only application, you can ignore the `appsettings.json` files in the Blazor projects. In fact, you can remove the entire Blazor project directories, files, and related resources from the solution if they’re not needed.
+
+Likewise, if you are building a Blazor application (integrated with an API backend), you can ignore the `appsettings.json` file in the API project.
 
 For Blazor applications:
-- The `appsettings.json` file in `wwwroot` of the Blazor Client project serves as a lightweight config for WASM mode.
-- The file in the Blazor (server) project is the main configuration file.
+- The `appsettings.json` in `wwwroot` of the Blazor Client project serves as a lightweight configuration for the WebAssembly (WASM) mode.
+- The `appsettings.json` in the Blazor (Server) project is the primary configuration file.
 
 ### Blazor Render Mode
 
