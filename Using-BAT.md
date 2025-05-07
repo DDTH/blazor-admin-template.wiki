@@ -240,13 +240,11 @@ There are 3 `appsettings.json` files in the solution:
 - `${BASENAME}.Blazor/${BASENAME}.Blazor/appsettings.json`
 - `${BASENAME}.Blazor/${BASENAME}.Blazor.Client/wwwroot/appsettings.json`
 
-If only the API server is needed, you can ignore the `appsettings.json` files in the Blazor projects. In fact, all Blazor project directories, files, and resources can be removed from the solution. Likewise, if building the Blazor application, you can ignore the `appsettings.json` file in the API project.
+If you only need a RESTful API server, the `appsettings.json` files in the Blazor projects can be ignored. In fact, all Blazor project directories, files, and resources can be removed from the solution. Likewise, if building the Blazor application, you can ignore the `appsettings.json` file in the API project.
 
 For Blazor applications:
 - The `appsettings.json` file in `wwwroot` of the Blazor Client project serves as a lightweight config for WASM mode.
 - The file in the Blazor (server) project is the main configuration file.
-
-
 
 ## Program.cs and Application bootstrapping
 
