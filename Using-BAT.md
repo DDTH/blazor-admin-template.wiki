@@ -112,13 +112,34 @@ For small applications (e.g., PoCs or MVPs), you can add code directly to the ba
 
 For larger or more complex applications, it's recommended to organize your code into separate projects per module or feature. This approach helps maintain a clean and scalable codebase. Additional projects can follow the same conventions as the base projects. For example:
 
-- `Demo.Shared` (directory `${BASENAME}.Demo.Shared`) — a `classlib` containing shared code used across demo-related projects.
-- `Demo.Api` (directory `${BASENAME}.Demo.Api`) — a `webapi` project hosting demo-specific REST APIs.
-- `Blazor.Demo.App` (directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`) — a `razorclasslib` demo Blazor components that encapsulate business logic.
+- `Demo.Shared` (located in the directory `${BASENAME}.Demo.Shared`) - a `classlib` containing shared code used across demo-related projects.
+- `Demo.Api` (located in the directory `${BASENAME}.Demo.Api`) - a `webapi` project hosting demo-specific REST APIs.
+- `Blazor.Demo.App` (located in the directory `${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App`) - a `razorclasslib` demo Blazor components that encapsulate business logic.
 
 If you follow this modular structure, remember to reference the new projects from the base projects:
 
-- 
+**`Api` references `<module>.Api`**:
+
+The base `Api` project serves as the entry point for the API server. To enable automatic discovery of controllers in module-specific API projects (e.g., `Demo.Api`), the base `Api` project must reference them.
+
+Once your module projects are created, you’ll need to do two things to integrate the module API project: add a reference to it from the base `Api` project. It can be done with the following command:
+
+```sh
+$ dotnet add ${BASENAME}.Api/${BASENAME}.Api.csproj reference ${BASENAME}.Demo.Api/${BASENAME}.Demo.Api.csproj
+```
+
+and include its assembly name in the `Bootstrap.Assemblies` section of the `Api` project's `appsettings.json`:
+
+```json
+  // Custom bootstrapping settings
+  "Bootstrap": {
+    // additional assemblies to look for bootstrappers
+    "Assemblies": [
+      "MyApp.Demo.Api"
+    ]
+  },
+```
+
 
 ## Program.cs and Application bootstrapping
 
