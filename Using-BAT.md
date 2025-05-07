@@ -135,11 +135,70 @@ and include its assembly name in the `Bootstrap.Assemblies` section of the `Api`
   "Bootstrap": {
     // additional assemblies to look for bootstrappers
     "Assemblies": [
-      "MyApp.Demo.Api"
+      "MyApp.Demo.Api",
+	  ...
     ]
   },
 ```
 
+**`Blazor` references `<module>.Api` and `Blazor.<module>.App`**:
+
+Similarly, the base `Blazor` project must reference both the module API project (e.g., `Demo.Api`) and the module Blazor component project (e.g., `Blazor.Demo.App`). This ensures that the base `Blazor` project can discover and use Blazor components and APIs provided by the module projects.
+
+Once your module projects are created, add references from the base `Blazor` project to both the module API and Blazor component projects using the following commands:
+
+```sh
+$ dotnet add ${BASENAME}.Blazor/${BASENAME}.Blazor/${BASENAME}.Blazor.csproj reference ${BASENAME}.Demo.Api/${BASENAME}.Demo.Api.csproj
+
+$ dotnet add ${BASENAME}.Blazor/${BASENAME}.Blazor/${BASENAME}.Blazor.csproj reference ${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App/${BASENAME}.Blazor.Demo.App.csproj
+```
+
+and include their assembly names in the `Bootstrap.Assemblies` section of the `Blazor` project's `appsettings.json`:
+
+```json
+  // Custom bootstrapping settings
+  "Bootstrap": {
+    // additional assemblies to look for bootstrappers
+    "Assemblies": [
+      "MyApp.Demo.Api",
+      "MyApp.Blazor.Demo.App",
+	  ...
+    ]
+  },
+```
+
+**`Blazor.Client` references `Blazor.<module>.App`**:
+
+The `Blazor.<module>.App` project contains Blazor components that encapsulate business logic. To ensure these components are discoverable, make sure to complete three following steps to integrate the module Blazor component project (e.g., `Blazor.Demo.App`) into the `Blazor.Client` project:
+
+Add a reference from the `Blazor.Client` project to the module Blazor component project. It can be done with the following command:
+
+```sh
+$ dotnet add ${BASENAME}.Blazor/${BASENAME}.Blazor.Client/${BASENAME}.Blazor.Client.csproj reference ${BASENAME}.Blazor/${BASENAME}.Blazor.Demo.App/${BASENAME}.Blazor.Demo.App.csproj
+```
+
+Add the module Blazor component project's assembly name to the `Bootstrap.Assemblies` section in the `Blazor.Client` project's `appsettings.json`:
+
+```json
+  // Custom bootstrapping settings
+  "Bootstrap": {
+    // additional assemblies to look for bootstrappers
+    "Assemblies": [
+      "MyApp.Blazor.Demo.App",
+	  ...
+    ]
+  },
+```
+
+Include the module assembly name in the `Blazor.Client` project's `Routes.razor`:
+
+```xml
+<CascadingAuthenticationState>
+    <Router AppAssembly="typeof(_Imports).Assembly"
+			AdditionalAssemblies="new[] { typeof(Bat.Blazor.Demo.App._Imports).Assembly, ... }">
+        <Found Context="routeData">
+		...
+```
 
 ## Program.cs and Application bootstrapping
 
