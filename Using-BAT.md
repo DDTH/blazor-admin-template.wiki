@@ -285,5 +285,5 @@ For more details, see the official documentation: [ASP.NET Core Blazor render mo
 
 ## Next steps
 
-- [Start building Blazor Applications using the Blazor Admin Template](./Using-BAT).
+- [Deep dive into the template features](./Template-Features).
 - [Explore the How-to guides](./How-to-Guides) for common tasks and configurations.
