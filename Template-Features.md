@@ -1,9 +1,6 @@
 **Table of Contents**
 
-- [Authentication with Social Accounts](#authentication-with-social-accounts)
-  - [GitHub](#github-authentication)
-  - [LinkedIn](#linkedin-authentication)
-  - [Microsoft](#microsoft-authentication)
+- [Authentication with Social Accounts](#authentication-with-social-accounts): [GitHub](#github-authentication) - [LinkedIn](#linkedin-authentication) - [Microsoft](#microsoft-authentication).
 
 ## Authentication with Social Accounts
 
