@@ -1,3 +1,35 @@
+**Table of Contents**
+
+- [Authentication with Social Accounts](#authentication-with-social-accounts)
+  - [GitHub](#github-authentication)
+
+## Authentication with Social Accounts
+
+The Blazor Admin Template includes built-in support for social account authentication. Currently, it supports GitHub, LinkedIn, and Microsoft accounts. The following sections provide setup instructions for each provider.
+
+### GitHub Authentication
+
+To enable GitHub authentication, follow the [GitHub documentation](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) to create a new OAuth application and obtain the **Client ID** and **Client Secret**.
+
+Configure these values under the `Authentication:GitHub` section in the `appsettings.json` file of the `Blazor` project. Example:
+
+```json
+{
+  ...
+  "Authentication": {
+	"GitHub": {
+      "ClientId": "your-client-id",
+      "ClientSecret": "your-client-secret"
+    },
+	...
+  },
+  ...
+}
+```
+
+> **⚠️ Important:** Avoid storing your client secret in plain text `appsettings.json` file. Use a secret manager or environment variables to secure sensitive information. When using environment variables, set the `Authentication__GitHub__ClientId` and `Authentication__GitHub__ClientSecret` variables in your environment to store the client ID and secret.
+
+
 
 ## Program.cs and Application bootstrapping
 
