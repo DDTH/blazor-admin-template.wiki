@@ -99,6 +99,8 @@ This workflow automatically checks for outdated dependencies in your project and
 
 For more details, see the official [GitHub Dependabot documentation](https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide).
 
+The template also includes a companion workflow, `automerge-dependabot.yaml`, which automatically merges PRs created by Dependabot. This workflow is triggered when the [`ci.yaml`](#ciyaml) workflow completes successfully for a Dependabot-generated PR.
+
 ### `codeql.yaml`
 
 This workflow performs automated security analysis of your code using [CodeQL](https://codeql.github.com/). It is scheduled to run weekly on weekend and on every push and pull request to any branch. The results are available in the `Security` tab of your GitHub repository.
