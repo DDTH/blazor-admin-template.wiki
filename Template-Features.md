@@ -2,6 +2,8 @@
 
 - [Authentication with Social Accounts](#authentication-with-social-accounts):
   - [GitHub](#github-authentication) - [LinkedIn](#linkedin-authentication) - [Microsoft](#microsoft-authentication).
+- [Preconfigured GitHub Actions](#preconfigured-github-actions):
+  - [dependabot.yaml](#dependabotyaml).
 
 ## Authentication with Social Accounts
 
@@ -84,6 +86,19 @@ Add these values under the `Authentication:Microsoft` section in the `appsetting
 
 For more information on authentication with Microsoft accounts, refer to the official documentation:
 - [Microsoft identity platform and OAuth 2.0 authorization code flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow)
+
+
+## Preconfigured GitHub Actions
+
+The Blazor Admin Template comes with a collection of preconfigured [GitHub Actions](https://docs.github.com/en/actions) workflows designed to streamline common development tasks. These workflows automate processes such as building, testing, and deploying your application. The sections below outline each workflow and its specific purpose.
+
+### `dependabot.yaml`
+
+This workflow automatically checks for outdated dependencies in your project and creates pull requests (PRs) to update them. It is located in the `.github` directory and runs on a weekly schedule (every weekend). You can customize the workflow to better fit your needs, including the schedule, update rules, and more.
+
+For more details, see the official [GitHub Dependabot documentation](https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide).
+
+
 
 ## Program.cs and Application bootstrapping
 
