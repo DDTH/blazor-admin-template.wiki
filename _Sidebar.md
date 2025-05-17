@@ -9,4 +9,5 @@
   - [Adding your code](./Using-BAT#adding-your-code)
   - [Configurations and Customizing the solution](./Using-BAT#configurations-and-customizing-the-solution)
 - [Template features](./Template-Features)
+  - [Bootstrappers](./Bootstrappers)
 - [How-to guides](./How-to-Guides)
