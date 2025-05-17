@@ -3,7 +3,7 @@
 - [Authentication with Social Accounts](#authentication-with-social-accounts):
   - [GitHub](#github-authentication) - [LinkedIn](#linkedin-authentication) - [Microsoft](#microsoft-authentication).
 - [Preconfigured GitHub Actions](#preconfigured-github-actions):
-  - [dependabot.yaml](#dependabotyaml) - [codeql.yaml](#codeqlyaml).
+  - [dependabot.yaml](#dependabotyaml) - [codeql.yaml](#codeqlyaml) - [ci.yaml](#ciyaml) - [release.yaml](#releaseyaml).
 
 ## Authentication with Social Accounts
 
@@ -93,6 +93,8 @@ The Blazor Admin Template comes with a collection of preconfigured [GitHub Actio
 
 Unless otherwise noted, all workflows are located in the `.github/workflows` directory of the repository.
 
+> Tailor these workflows to fit your project's needs. Feel free to customize triggers, steps, or configurations - or remove workflows entirely if they're not relevant to your setup.
+
 ### `dependabot.yaml`
 
 This workflow automatically checks for outdated dependencies in your project and creates pull requests (PRs) to update them. It is located in the `.github` directory and runs on a weekly schedule (every weekend). You can customize the workflow to better fit your needs, including the schedule, update rules, and more.
@@ -105,9 +107,23 @@ The template also includes a companion workflow, `automerge-dependabot.yaml`, wh
 
 This workflow performs automated security analysis of your code using [CodeQL](https://codeql.github.com/). It is scheduled to run weekly on weekend and on every push and pull request to any branch. The results are available in the `Security` tab of your GitHub repository.
 
+### `ci.yaml`
+
+This workflow is triggered on every push and pull request to any branch. It builds the solution, runs unit tests, and performs a basic validation of the Dockerfile by building and running the image.
+
+Additionally, it automatically drafts a release by compiling changelog information from commit messages. The release is informational only and is _not_ published.
+
+### `release.yaml`
+
+This workflow is triggered when a pull request (PR) is merged into the `release` branch. It starts by invoking the `ci.yaml` workflow to validate the merged changes. If the validation passes, it creates a new release, tags the commit with the appropriate version number, and publishes the release to the GitHub repository.
+
+After the release is published, the workflow creates a PR to the `main` branch to merge changes from `release`. **Note:** This PR is _not_ merged automatically.
+
+Feel free to customize the release process to fit your project's needs.
+
 ## Program.cs and Application bootstrapping
 
-In the Blazor Admin Template, `Program.cs` typically doesn’t require modification. Instead, application setup is handled through bootstrappers—classes marked with the `[Bootstrapper]` attribute. Bootstrappers can be placed anywhere in the assembly and are auto-discovered by the application. For organization purposes, it is suggested place them in the `Bootstrap` namespace.
+In the Blazor Admin Template, `Program.cs` typically doesn't require modification. Instead, application setup is handled through bootstrappers—classes marked with the `[Bootstrapper]` attribute. Bootstrappers can be placed anywhere in the assembly and are auto-discovered by the application. For organization purposes, it is suggested place them in the `Bootstrap` namespace.
 
 An example of a bootstrapper is shown below:
 
