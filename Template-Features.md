@@ -131,4 +131,4 @@ For implementation details and usage examples, see the [Bootstrappers](./Bootstr
 
 ## Next steps
 
-- [Application setup and configuration via bootstrappers](Bootstrappers).
+- [Application setup and configuration via bootstrappers](Bootstrapper).
