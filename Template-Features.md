@@ -127,8 +127,8 @@ Feel free to customize the release process to fit your project's needs.
 
 Applications generated with the Blazor Admin Template do not require direct modifications to `Program.cs` for setup and configuration. Instead, the template adopts a bootstrapper pattern to manage application initialization. This approach allows a clean separation of concerns, making the codebase easier to maintain and extend.
 
-For implementation details and usage examples, see the [Bootstrappers](./Bootstrapper) section.
+For implementation details and usage examples, see the [Bootstrappers](./Bootstrappers) section.
 
 ## Next steps
 
-- [Application setup and configuration via bootstrappers](Bootstrapper).
+- [Application setup and configuration via bootstrappers](Bootstrappers).
