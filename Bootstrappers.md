@@ -8,9 +8,9 @@ This document explains how bootstrappers work in the Blazor Admin Template, alon
 
 > For better code organization, consider placing all bootstrappers under the `Bootstrap` namespace.
 
-## Program.cs and Application bootstrapping
+## Bootstrappers
 
-In the Blazor Admin Template, `Program.cs` typically doesn't require modification. Instead, application setup is handled through bootstrappers—classes marked with the `[Bootstrapper]` attribute. Bootstrappers can be placed anywhere in the assembly and are auto-discovered by the application. For organization purposes, it is suggested place them in the `Bootstrap` namespace.
+Bootstrappers are standard classes annotated with the 1[Bootstrapper]1 attribute. They define specific methods used to configure and initialize the application. The template automatically discovers these classes at runtime and executes their setup logic in a defined order.
 
 An example of a bootstrapper is shown below:
 
