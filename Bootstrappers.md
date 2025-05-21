@@ -51,19 +51,19 @@ Place bootstrappers in the `Api` project for API server setup, in `Blazor` for s
 
 ## Bootstrapper's methods
 
-Bootstrapper methods are organized into two types: application builder/service setup and application configuration.
+Bootstrapper methods fall into two categories: **application builder/service setup** and **application configuration**. During startup, all builder/service setup methods are executed first, ordered by the bootstrapper's `Priority` value. Configuration methods are then executed, also in order of `Priority`.
 
-### Application Builder/Service Setup Methods
+### Application Builder / Service Setup Methods
 
 Rules and conventions:
 
-- Methods must be _public_, static or instance.
+- Methods must be **public**, and can be _static_ or _instance_ methods.
 - Methods name and signatures:
-  - `void ConfiguresBuilder(WebApplicationBuilder)`: for `Blazor` and `Api` projects.
-  - `void ConfigureWasmBuilder(WebAssemblyHostBuilder)`: for `Blazor.Client` project.
-  - `void ConfigureServices(IServiceCollection)`: can be used in any projects, commonly in `Blazor.App` for shared setups (server-size and client-side).
-  - Bootstrappers should only define one of these methods.
-- Async version of the methods are also supported (method name must end with _Async_): `async Task ConfiguresBuilderAsync(WebApplicationBuilder)`, etc.
+  - `void ConfiguresBuilder(WebApplicationBuilder)`: used in server-side applications (e.g., `Blazor.Server`, `Api`).
+  - `void ConfigureWasmBuilder(WebAssemblyHostBuilder)`: used in client-side (WASM) applications (e.g., `Blazor.Client`).
+  - `void ConfigureServices(IServiceCollection)`: can be used on both server and client, typically in shared setup (e.g., `Blazor.App`).
+  - A bootstrapper should implement **only one** of these methods.
+- Async version of the methods are also supported (method names must end with _Async_), e.g., `async Task ConfiguresBuilderAsync(WebApplicationBuilder)`.
 - Accepted method name variants:
   - `ConfigureServices`, `ConfiguresServices`, `ConfigureService`, `ConfiguresService`, and their async versions.
   - `ConfigureBuilder`, `ConfiguresBuilder`, and their async versions.
@@ -73,22 +73,19 @@ Rules and conventions:
 
 Rules and conventions:
 
-- Methods must be _public_, static or instance.
+- Methods must be **public**, and can be _static_ or _instance_ methods.
 - Methods name and signatures:
-  - `void DecoratesApplication(WebApplication)`: for `Blazor` and `Api` projects.
-  - `void DecoratesWasmApplication(WebAssemblyHost)`: for `Blazor.Client` project.
-  - `void InitializesServices(IServiceProvider)`: can be used in any projects, commonly in `Blazor.App` for shared setups (server-size and client-side).
-  - Bootstrappers should only define one of these methods.
-- Async version of the methods are also supported (method name must end with _Async_): `async Task DecoratesApplicationAsync(WebApplication)`, etc.
+  - `void DecoratesApplication(WebApplication)`: used in server-side applications (e.g., `Blazor.Server`, `Api`).
+  - `void DecoratesWasmApplication(WebAssemblyHost)`: used in client-side (WASM) applications (e.g., `Blazor.Client`).
+  - `void InitializesServices(IServiceProvider)`: can be used on both server and client, typically in shared setup (e.g., `Blazor.App`).
+  - A bootstrapper should implement **only one** of these methods.
+- Async version of the methods are also supported (method names must end with _Async_), e.g., `async Task DecoratesApplicationAsync(WebApplication)`.
 - Accepted method name variants:
   - `InitializeServices`, `InitializesServices`, `InitializeService`, `InitializesService`, and their async versions.
   - `DecorateApp`, `DecoratesApp`, `DecorateApplication`, `DecoratesApplication`, and their async versions.
   - `DecorateWasmApp`, `DecoratesWasmApp`, `DecorateWasmApplication`, `DecoratesWasmApplication`, and their async versions.
 
-Other rules and conventions:
-
-- All application builder/service setup methods run first, followed by application configuration methods.
-- One bootstrapper can define both types of methods.
+> A single bootstrapper can implement both types of methods.
 
 ## Examples of bootstrappers
 
