@@ -2,8 +2,6 @@
 
 - [Introduction](#introduction)
 - [Bootstrapper's methods](#bootstrappers-methods)
-  - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
-  - [Application Configuration Methods](#application-configuration-methods)
 
 ## Introduction
 
@@ -40,14 +38,6 @@ public class ControllersBootstrapper
 **Bootstrapper's priority:** Set the `Priority` property on the `[Bootstrapper]` attribute to control execution order; lower values execute first. The default value is `1000`, and if two bootstrappers have the same priority, their order is undefined.
 
 **Bootstrapper's methods:** The application looks for specific methods in bootstrappers for execution. These methods are categorized as either configuration of the application builder, service setup or application configuration. See the [Bootstrapper's methods](#bootstrappers-methods) section for details.
-
-<!-- **Bootstrapper's location:** Bootstrappers are placed across 4 projects.
-
-- Bootstrappers in the `Api` and `Blazor` projects are always executed at _server-side_.
-- Bootstrappers in the `Blazor.Client` projects are executed at _client-side_ (WASM mode).
-- Bootstrappers in the `Blazor.App` project are executed at both _server-side_ and _client-side_.
-
-Place bootstrappers in the `Api` project for API server setup, in `Blazor` for server-side Blazor configuration, and in `Blazor.Client` for client-side setup. Bootstrappers in `Blazor.App` apply to both server and client Blazor projects. -->
 
 ## Bootstrapper's methods
 
