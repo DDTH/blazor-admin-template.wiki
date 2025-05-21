@@ -1,5 +1,10 @@
 **Table of Contents**
 
+- [Introduction](#introduction)
+- [Bootstrapper's methods](#bootstrappers-methods)
+  - [Application Builder/Service Setup Methods](#application-builderservice-setup-methods)
+  - [Application Configuration Methods](#application-configuration-methods)
+
 ## Introduction
 
 The Blazor Admin Template uses a _bootstrapper pattern_ to manage application initialization and configuration. Setup logic is encapsulated in _bootstrappers_ which are classes marked with the `[Bootstrapper]` attribute. These classes can be located anywhere within the assembly and are automatically discovered at runtime.
@@ -8,9 +13,7 @@ This document explains how bootstrappers work in the Blazor Admin Template, alon
 
 > For better code organization, consider placing all bootstrappers under the `Bootstrap` namespace.
 
-## Bootstrappers
-
-Bootstrappers are standard classes annotated with the 1[Bootstrapper]1 attribute. They define specific methods used to configure and initialize the application. The template automatically discovers these classes at runtime and executes their setup logic in a defined order.
+**Bootstrappers** are standard classes annotated with the `[Bootstrapper]` attribute. They define specific methods used to configure and initialize the application. The template automatically discovers these classes at runtime and executes their setup logic in a defined order.
 
 An example of a bootstrapper is shown below:
 
@@ -36,15 +39,15 @@ public class ControllersBootstrapper
 
 **Bootstrapper's priority:** Set the `Priority` property on the `[Bootstrapper]` attribute to control execution order; lower values execute first. The default value is `1000`, and if two bootstrappers have the same priority, their order is undefined.
 
-**Bootstrapper's methods:** The application looks for specific methods in bootstrappers for execution. These methods are categorized as either configuration of the application builder/service setup or application configuration. See the [Bootstrapper's methods](#bootstrappers-methods) section for details.
+**Bootstrapper's methods:** The application looks for specific methods in bootstrappers for execution. These methods are categorized as either configuration of the application builder, service setup or application configuration. See the [Bootstrapper's methods](#bootstrappers-methods) section for details.
 
-**Bootstrapper's location:** Bootstrappers are placed across 4 projects.
+<!-- **Bootstrapper's location:** Bootstrappers are placed across 4 projects.
 
 - Bootstrappers in the `Api` and `Blazor` projects are always executed at _server-side_.
 - Bootstrappers in the `Blazor.Client` projects are executed at _client-side_ (WASM mode).
 - Bootstrappers in the `Blazor.App` project are executed at both _server-side_ and _client-side_.
 
-Place bootstrappers in the `Api` project for API server setup, in `Blazor` for server-side Blazor configuration, and in `Blazor.Client` for client-side setup. Bootstrappers in `Blazor.App` apply to both server and client Blazor projects.
+Place bootstrappers in the `Api` project for API server setup, in `Blazor` for server-side Blazor configuration, and in `Blazor.Client` for client-side setup. Bootstrappers in `Blazor.App` apply to both server and client Blazor projects. -->
 
 ## Bootstrapper's methods
 
