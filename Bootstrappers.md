@@ -2,6 +2,7 @@
 
 - [Introduction](#introduction)
 - [Bootstrapper's methods](#bootstrappers-methods)
+- [Bootstrapper Examples](#bootstrapper-examples)
 
 ## Introduction
 
@@ -45,14 +46,11 @@ Bootstrapper methods fall into two categories: **application builder/service set
 
 ### Application Builder / Service Setup Methods
 
-Rules and conventions:
-
 - Methods must be **public**, and can be _static_ or _instance_ methods.
 - Methods name and signatures:
   - `void ConfiguresBuilder(WebApplicationBuilder)`: used in server-side applications (e.g., `Blazor.Server`, `Api`).
   - `void ConfigureWasmBuilder(WebAssemblyHostBuilder)`: used in client-side (WASM) applications (e.g., `Blazor.Client`).
   - `void ConfigureServices(IServiceCollection)`: can be used on both server and client, typically in shared setup (e.g., `Blazor.App`).
-  - A bootstrapper should implement **only one** of these methods.
 - Async version of the methods are also supported (method names must end with _Async_), e.g., `async Task ConfiguresBuilderAsync(WebApplicationBuilder)`.
 - Accepted method name variants:
   - `ConfigureServices`, `ConfiguresServices`, `ConfigureService`, `ConfiguresService`, and their async versions.
@@ -61,23 +59,36 @@ Rules and conventions:
 
 ### Application Configuration Methods
 
-Rules and conventions:
-
 - Methods must be **public**, and can be _static_ or _instance_ methods.
 - Methods name and signatures:
   - `void DecoratesApplication(WebApplication)`: used in server-side applications (e.g., `Blazor.Server`, `Api`).
   - `void DecoratesWasmApplication(WebAssemblyHost)`: used in client-side (WASM) applications (e.g., `Blazor.Client`).
   - `void InitializesServices(IServiceProvider)`: can be used on both server and client, typically in shared setup (e.g., `Blazor.App`).
-  - A bootstrapper should implement **only one** of these methods.
 - Async version of the methods are also supported (method names must end with _Async_), e.g., `async Task DecoratesApplicationAsync(WebApplication)`.
 - Accepted method name variants:
   - `InitializeServices`, `InitializesServices`, `InitializeService`, `InitializesService`, and their async versions.
   - `DecorateApp`, `DecoratesApp`, `DecorateApplication`, `DecoratesApplication`, and their async versions.
   - `DecorateWasmApp`, `DecoratesWasmApp`, `DecorateWasmApplication`, `DecoratesWasmApplication`, and their async versions.
 
-> A single bootstrapper can implement both types of methods.
+### Rules and conventions:
 
-## Examples of bootstrappers
+- A single bootstrapper **can implement both types of methods** (builder/service setup and application configuration). Execution is determined by the environment: server or client.
+- **Async methods take precedence** over non-async ones. If both are present, _only the async version is executed_.
+- If multiple **name variants** of the same method are present (e.g., `ConfigureServices(IServiceCollection)` and `ConfigureService(IServiceCollection)`), only one will be executed. However, the selection is _undefined_, so it's strongly recommended to define **only one variant per bootstrapper**.
+
+The template uses Blazor's [interactive auto-rendering mode](./Using-BAT#blazor-render-mode) by default. This means a single bootstrapper can target both server-side and client-side rendering environments:
+
+**Service Setup Phase:**
+- In server-side apps: Both `ConfiguresBuilder(WebApplicationBuilder)` and `ConfigureServices(IServiceCollection)` (if defined) will be executed.
+- In client-side apps (WASM): Both `ConfigureWasmBuilder(WebAssemblyHostBuilder)` and `ConfigureServices(IServiceCollection)` (if defined) will be executed.
+
+**Application Configuration Phase:**
+- In server-side apps: Both `DecoratesApplication(WebApplication)` and `DecorateApp(WebApplication)` (if defined) will be executed.
+- In client-side apps (WASM): Both `DecoratesWasmApplication(WebAssemblyHost)` and `DecorateWasmApp(WebAssemblyHost)` (if defined) will be executed.
+
+> Make sure to reference the assembly containing your bootstrappers in the appropriate projects (e.g., `Blazor.Server`, `Blazor.Client`, `Api`) so they can be discovered and executed at runtime. See [Adding Your Code section](./Using-BAT#adding-your-code) for details.
+
+## Bootstrapper Examples
 
 A bootstrapper that setup controllers to handle API requests is placed in the `Api` project:
 
