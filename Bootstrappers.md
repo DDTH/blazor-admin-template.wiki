@@ -86,14 +86,14 @@ _**Service Setup Phase:**_
 - In client-side apps (WASM): Both `ConfigureWasmBuilder(WebAssemblyHostBuilder)` and `ConfigureServices(IServiceCollection)` (if defined) will be executed.
 
 _**Application Configuration Phase:**_
-- In server-side apps: Both `DecoratesApplication(WebApplication)` and `DecorateApp(WebApplication)` (if defined) will be executed.
-- In client-side apps (WASM): Both `DecoratesWasmApplication(WebAssemblyHost)` and `DecorateWasmApp(WebAssemblyHost)` (if defined) will be executed.
+- In server-side apps: Both `DecoratesApplication(WebApplication)` and `InitializesServices(IServiceProvider)` (if defined) will be executed.
+- In client-side apps (WASM): Both `DecoratesWasmApplication(WebAssemblyHost)` and `InitializesServices(IServiceProvider)` (if defined) will be executed.
 
 > Make sure to reference the assembly containing your bootstrappers in the appropriate projects (e.g., `Blazor.Server`, `Blazor.Client`, `Api`) so they can be discovered and executed at runtime. See [Adding Your Code section](./Using-BAT#adding-your-code) for details.
 
 ## Bootstrapper Examples
 
-A bootstrapper that setup controllers to handle API requests is placed in the `Api` project:
+A bootstrapper that registers and configures controllers for handling API requests in a server-side application:
 
 ```csharp
 using MyApp.Shared.Api;
@@ -106,11 +106,10 @@ namespace MyApp.Api.Bootstrap;
 public class ControllersBootstrapper
 {
 
-    /*
-        We need access only to the IServiceCollection, hence ConfigureServices(IServiceCollection serviceCollection) can
-        also be used instead of ConfigureBuilder(WebApplicationBuilder appBuilder)
-    */
+	// If you only need access to IServiceCollection, you can implement
+    // ConfigureServices(IServiceCollection services) instead of ConfigureBuilder(WebApplicationBuilder builder).
 
+	// This method is executed during the service setup phase.
 	public static void ConfigureBuilder(WebApplicationBuilder appBuilder)
 	{
 		appBuilder.Services.AddControllers()
@@ -130,6 +129,10 @@ public class ControllersBootstrapper
 			});
 	}
 
+	// If you only need access to IServiceProvider, you can implement
+    // InitializesServices(IServiceProvider services) instead of DecorateApp(WebApplication app).
+
+	// This method is executed during the application configuration phase.
 	public static void DecorateApp(WebApplication app)
 	{
 		app.MapControllers();
@@ -137,7 +140,7 @@ public class ControllersBootstrapper
 }
 ```
 
-A bootstrapper to setup Blazor components is placed in the `Blazor` project:
+This bootstrapper sets up Blazor components, executed at server-side:
 
 ```csharp
 using MyApp.Shared.Bootstrap;
@@ -148,18 +151,20 @@ namespace MyApp.Blazor.Bootstrap;
 public class BlazorBootstrapper
 {
 
-    /*
-        We need access only to the IServiceCollection, hence ConfigureServices(IServiceCollection serviceCollection) can
-        also be used instead of ConfigureBuilder(WebApplicationBuilder appBuilder)
-    */
+	// If you need access to WebApplicationBuilder, use ConfigureBuilder(WebApplicationBuilder builder) instead of ConfigureServices(IServiceCollection services)
 
-	public static void ConfigureBuilder(WebApplicationBuilder appBuilder)
+	// This method is executed during the service setup phase.
+	public static void ConfigureServices(IServiceCollection services)
 	{
-		appBuilder.Services.AddRazorComponents()
+		services.AddRazorComponents()
 			.AddInteractiveServerComponents()
 			.AddInteractiveWebAssemblyComponents();
 	}
 
+	// If you only need access to IServiceProvider, you can implement
+    // InitializesServices(IServiceProvider services) instead of DecorateApp(WebApplication app).
+
+	// This method is executed during the application configuration phase.
 	public static void DecorateApp(WebApplication app)
 	{
 		if (app.Environment.IsDevelopment())
@@ -185,7 +190,7 @@ public class BlazorBootstrapper
 }
 ```
 
-A bootstraper that setup authorization policies is placed in the `Blazor.App` project as policies are used in both server-side and client-side rendering modes:
+A bootstraper that configures authorization policies for both server-side and client-side rendering modes:
 
 ```csharp
 using MyApp.Blazor.App.Services;
@@ -199,13 +204,8 @@ namespace MyApp.Blazor.App.Bootstrap;
 [Bootstrapper]
 public class AuthBootstrapper
 {
-
-    /*
-        Since the code base is shared between server-side and client-side rendering modes, and we need access
-        only to the IServiceCollection insance, ConfigureServices(IServiceCollection services) (or its async version)
-        is the suitable method to use.
-    */
-
+	// ConfigureServices(IServiceCollection services) is the common method signature for both server-side and client-side rendering modes,
+	// and will be executed in both server-side and client-side environments.
 	public static void ConfigureServices(IServiceCollection services)
 	{
 		// set up authorization
@@ -231,3 +231,7 @@ public class AuthBootstrapper
 }
 ```
 
+## See also
+
+- [Using the Blazor Admin Template](./Using-BAT).
+- [Template features](./Template-Features).
