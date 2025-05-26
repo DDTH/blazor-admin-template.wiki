@@ -2,6 +2,9 @@
 
 - [Introduction](#introduction)
 - [Bootstrapper's methods](#bootstrappers-methods)
+  - [Application Builder / Service Setup Methods](#application-builder--service-setup-methods)
+  - [Application Configuration Methods](#application-configuration-methods)
+  - [Rules and conventions](#rules-and-conventions)
 - [Bootstrapper Examples](#bootstrapper-examples)
 
 ## Introduction
@@ -78,11 +81,11 @@ Bootstrapper methods fall into two categories: **application builder/service set
 
 The template uses Blazor's [interactive auto-rendering mode](./Using-BAT#blazor-render-mode) by default. This means a single bootstrapper can target both server-side and client-side rendering environments:
 
-**Service Setup Phase:**
+_**Service Setup Phase:**_
 - In server-side apps: Both `ConfiguresBuilder(WebApplicationBuilder)` and `ConfigureServices(IServiceCollection)` (if defined) will be executed.
 - In client-side apps (WASM): Both `ConfigureWasmBuilder(WebAssemblyHostBuilder)` and `ConfigureServices(IServiceCollection)` (if defined) will be executed.
 
-**Application Configuration Phase:**
+_**Application Configuration Phase:**_
 - In server-side apps: Both `DecoratesApplication(WebApplication)` and `DecorateApp(WebApplication)` (if defined) will be executed.
 - In client-side apps (WASM): Both `DecoratesWasmApplication(WebAssemblyHost)` and `DecorateWasmApp(WebAssemblyHost)` (if defined) will be executed.
 
